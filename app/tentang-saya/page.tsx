@@ -1,0 +1,123 @@
+import { Server, Shield, Zap } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Tentang Saya | Muhammad Ibnu Wafdan",
+  description: "Latar belakang profesional dan fokus keahlian",
+};
+
+const features = [
+  {
+    title: "System Architecture",
+    description: "Merancang arsitektur backend yang scalable, tangguh, dan efisien menggunakan microservices atau modular monolith sesuai kebutuhan bisnis.",
+    icon: <Server className="w-8 h-8 text-[var(--color-primary)]" />,
+  },
+  {
+    title: "Security First",
+    description: "Menerapkan praktik keamanan terbaik untuk melindungi integritas data dan mencegah kerentanan aplikasi dari tingkat server hingga frontend.",
+    icon: <Shield className="w-8 h-8 text-[var(--color-primary)]" />,
+  },
+  {
+    title: "Performance Tuning",
+    description: "Optimalisasi query database, caching strategi, dan pengurangan bundle size untuk memberikan waktu respons aplikasi yang secepat kilat.",
+    icon: <Zap className="w-8 h-8 text-[var(--color-primary)]" />,
+  },
+];
+
+export default function TentangSayaPage() {
+  return (
+    <div className="container mx-auto px-4 sm:px-8 py-16 max-w-6xl">
+      <div className="flex flex-col items-start mb-16 text-left">
+        <h1 className="text-4xl md:text-5xl font-bold mb-6">
+          Tentang <span className="text-[var(--color-primary)] text-glow">Saya</span>
+        </h1>
+        <div className="w-24 h-1 bg-[var(--color-primary)] rounded-full mb-8" />
+        
+        <p className="text-lg text-slate-400 max-w-3xl leading-relaxed">
+          Sebagai seorang <strong className="text-white">Principal Full-Stack Software Engineer</strong> dan <strong className="text-white">Database Architect</strong>, saya berdedikasi untuk menjembatani antara desain UI/UX yang elegan dengan infrastruktur backend yang solid. Berpengalaman luas dalam memimpin inisiatif transformasi digital, saya fokus pada pengiriman produk perangkat lunak bernilai tinggi, aman, dan berkinerja maksimal.
+        </p>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-8 mt-12 mb-20">
+        {features.map((feature, idx) => (
+          <div 
+            key={idx}
+            className="group flex flex-col p-8 bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-[var(--color-primary)] hover:glow-cyan"
+          >
+            <div className="mb-6 p-4 rounded-xl bg-[#020617] border border-slate-800 w-fit group-hover:scale-110 transition-transform">
+              {feature.icon}
+            </div>
+            <h3 className="text-xl font-bold text-white mb-3">{feature.title}</h3>
+            <p className="text-slate-400 leading-relaxed text-sm">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Collaboration Timeline */}
+      <div className="mb-20">
+        <h2 className="text-3xl font-bold mb-8 text-white">
+          <span className="text-[var(--color-primary)]">Collaboration</span> Timeline
+        </h2>
+        <div className="space-y-8 border-l-2 border-slate-800 pl-6 ml-4">
+          
+          <div className="relative">
+            <div className="absolute -left-[35px] top-1 w-5 h-5 rounded-full bg-[#020617] border-2 border-[var(--color-primary)] glow-cyan" />
+            <h3 className="text-xl font-bold text-white">2026</h3>
+            <p className="text-slate-400 mt-2">Optimalisasi Frontend & peningkatan metrik Core Web Vitals melalui Next.js.</p>
+          </div>
+          
+          <div className="relative">
+            <div className="absolute -left-[35px] top-1 w-5 h-5 rounded-full bg-[#020617] border-2 border-slate-600" />
+            <h3 className="text-xl font-bold text-white">2025</h3>
+            <p className="text-slate-400 mt-2">Integrasi API Pihak Ketiga & Payment Gateway.</p>
+          </div>
+          
+          <div className="relative">
+            <div className="absolute -left-[35px] top-1 w-5 h-5 rounded-full bg-[#020617] border-2 border-slate-600" />
+            <h3 className="text-xl font-bold text-white">2024</h3>
+            <p className="text-slate-400 mt-2">Inisiasi Arsitektur Microservices.</p>
+          </div>
+          
+        </div>
+      </div>
+
+      {/* Ketertarikan IT di Luar Layar */}
+      <div>
+        <h2 className="text-3xl font-bold mb-8 text-white">
+          Di Luar <span className="text-[var(--color-primary)]">Layar</span>
+        </h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="p-6 bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl">
+            <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+              <span className="text-[var(--color-primary)]">#</span> Open Source
+            </h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Berkontribusi aktif pada repositori Open Source, membantu memperbaiki bug, dan mengembangkan fitur untuk alat-alat yang digunakan oleh jutaan developer di seluruh dunia.
+            </p>
+          </div>
+          
+          <div className="p-6 bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl">
+            <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+              <span className="text-[var(--color-primary)]">#</span> Tech Blog
+            </h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Penulis aktif di platform seperti Medium dan Dev.to, membagikan wawasan mendalam tentang arsitektur sistem, best practices, dan tren terbaru di industri software engineering.
+            </p>
+          </div>
+          
+          <div className="p-6 bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl md:col-span-2">
+            <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+              <span className="text-[var(--color-primary)]">#</span> Cloud Native
+            </h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Secara konstan mengeksplorasi infrastruktur Cloud Native, bereksperimen dengan metodologi orkestrasi, edge deployment, dan arsitektur serverless generasi terbaru.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+}

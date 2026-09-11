@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617; /* deep slate-950 */
+  --foreground: #f8fafc; /* slate-50 */
+  color-scheme: dark;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Custom Theme Colors */
+  --color-primary: #06b6d4; /* cyan-500 */
+  --color-primary-glow: rgba(6, 182, 212, 0.5);
+  --color-card-bg: rgba(15, 23, 42, 0.5); /* slate-900 / 50% */
+  --color-card-border: #1e293b; /* slate-800 */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  @apply antialiased min-h-screen flex flex-col;
+}
+
+/* Custom Utilities */
+@utility glow-cyan {
+  box-shadow: 0 0 20px var(--color-primary-glow);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 10px var(--color-primary-glow);
+}
