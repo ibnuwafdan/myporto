@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { X, Menu } from "lucide-react";
 
 const navLinks = [
   { name: "Beranda", href: "/" },
@@ -14,17 +16,20 @@ const navLinks = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--color-card-border)] bg-[var(--color-background)]/80 backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-8">
-        <Link 
-          href="/" 
+        <Link
+          href="/"
           className="text-xl font-bold tracking-tighter hover:text-glow transition-all"
+          onClick={() => setIsOpen(false)}
         >
           MIW<span className="text-[var(--color-primary)]">.</span>
         </Link>
-        
+
+        {/* Desktop Nav */}
         <nav className="hidden md:flex gap-6">
           {navLinks.map((link) => {
             const isActive = pathname === link.href || (pathname.startsWith(link.href) && link.href !== "/");
@@ -34,9 +39,7 @@ export default function Navbar() {
                 href={link.href}
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-[var(--color-primary)] hover:text-glow",
-                  isActive 
-                    ? "text-[var(--color-primary)] text-glow" 
-                    : "text-[var(--color-foreground)]"
+                  isActive ? "text-[var(--color-primary)] text-glow" : "text-[var(--color-foreground)]"
                 )}
               >
                 {link.name}
@@ -45,12 +48,41 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Mobile Menu Button - Stubbed for simplicity, can be expanded later */}
-        <button className="md:hidden p-2 text-[var(--color-foreground)]">
-          <span className="sr-only">Open menu</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        {/* Mobile Menu Toggle */}
+        <button
+          className="md:hidden p-2 rounded-lg text-[var(--color-foreground)] hover:bg-slate-800 transition-colors"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
+        >
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      {isOpen && (
+        <div className="md:hidden border-t border-[var(--color-card-border)] bg-[var(--color-background)]/95 backdrop-blur-md">
+          <nav className="flex flex-col px-4 py-4 gap-1">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href || (pathname.startsWith(link.href) && link.href !== "/");
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                    isActive
+                      ? "text-[var(--color-primary)] bg-[var(--color-primary)]/10"
+                      : "text-slate-300 hover:text-[var(--color-primary)] hover:bg-slate-800"
+                  )}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
