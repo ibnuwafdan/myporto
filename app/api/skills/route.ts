@@ -12,7 +12,7 @@ export async function GET() {
     });
 
     return NextResponse.json({ success: true, data: categories });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
   }
 }

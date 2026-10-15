@@ -26,7 +26,7 @@ const features = [
 
 export default function TentangSayaPage() {
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 max-w-6xl">
+    <div className="site-container py-12 sm:py-16">
       <div className="flex flex-col items-start mb-12 sm:mb-16 text-left">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
           Tentang <span className="text-[var(--color-primary)] text-glow">Saya</span>
@@ -34,22 +34,22 @@ export default function TentangSayaPage() {
         <div className="w-20 sm:w-24 h-1 bg-[var(--color-primary)] rounded-full mb-6 sm:mb-8" />
 
         <p className="text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
-          Sebagai seorang <strong className="text-white">Principal Full-Stack Software Engineer</strong> dan{" "}
-          <strong className="text-white">Database Architect</strong>, saya berdedikasi untuk menjembatani antara desain UI/UX yang elegan dengan infrastruktur backend yang solid. Berpengalaman luas dalam memimpin inisiatif transformasi digital, saya fokus pada pengiriman produk perangkat lunak bernilai tinggi, aman, dan berkinerja maksimal.
+          Sebagai seorang <strong className="text-[var(--color-foreground)]">Principal Full-Stack Software Engineer</strong> dan{" "}
+          <strong className="text-[var(--color-foreground)]">Database Architect</strong>, saya berdedikasi untuk menjembatani antara desain UI/UX yang elegan dengan infrastruktur backend yang solid. Berpengalaman luas dalam memimpin inisiatif transformasi digital, saya fokus pada pengiriman produk perangkat lunak bernilai tinggi, aman, dan berkinerja maksimal.
         </p>
       </div>
 
       {/* Feature Cards */}
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-12 mb-16 sm:mb-20">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-12 mb-16 sm:mb-20">
         {features.map((feature, idx) => (
           <div
             key={idx}
             className="group flex flex-col p-6 sm:p-8 bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-[var(--color-primary)] hover:glow-cyan"
           >
-            <div className="mb-5 sm:mb-6 p-3 sm:p-4 rounded-xl bg-[#020617] border border-slate-800 w-fit group-hover:scale-110 transition-transform">
+            <div className="mb-5 sm:mb-6 p-3 sm:p-4 rounded-xl bg-[var(--color-secondary-soft)] border border-[var(--color-secondary)]/20 w-fit group-hover:scale-110 transition-transform">
               {feature.icon}
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">{feature.title}</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--color-foreground)] mb-2 sm:mb-3">{feature.title}</h3>
             <p className="text-slate-400 leading-relaxed text-sm">{feature.description}</p>
           </div>
         ))}
@@ -57,27 +57,26 @@ export default function TentangSayaPage() {
 
       {/* Collaboration Timeline */}
       <div className="mb-16 sm:mb-20">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-white">
+        <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-[var(--color-foreground)]">
           <span className="text-[var(--color-primary)]">Collaboration</span> Timeline
         </h2>
-        <div className="space-y-6 sm:space-y-8 border-l-2 border-slate-800 pl-5 sm:pl-6 ml-3 sm:ml-4">
-
-          <div className="relative">
-            <div className="absolute -left-[31px] sm:-left-[35px] top-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#020617] border-2 border-[var(--color-primary)] glow-cyan" />
-            <h3 className="text-lg sm:text-xl font-bold text-white">2026</h3>
-            <p className="text-slate-400 mt-2 text-sm sm:text-base">Optimalisasi Frontend & peningkatan metrik Core Web Vitals melalui Next.js.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card-bg)] p-6 sm:p-7">
+            <span className="block w-10 h-1 rounded-full bg-[var(--color-primary)] mb-5" />
+            <h3 className="text-2xl sm:text-3xl font-bold text-[var(--color-foreground)]">2026</h3>
+            <p className="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">Optimalisasi Frontend & peningkatan metrik Core Web Vitals melalui Next.js.</p>
           </div>
 
-          <div className="relative">
-            <div className="absolute -left-[31px] sm:-left-[35px] top-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#020617] border-2 border-slate-600" />
-            <h3 className="text-lg sm:text-xl font-bold text-white">2025</h3>
-            <p className="text-slate-400 mt-2 text-sm sm:text-base">Integrasi API Pihak Ketiga & Payment Gateway.</p>
+          <div className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card-bg)] p-6 sm:p-7">
+            <span className="block w-10 h-1 rounded-full bg-[var(--color-secondary)] mb-5" />
+            <h3 className="text-2xl sm:text-3xl font-bold text-[var(--color-foreground)]">2025</h3>
+            <p className="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">Integrasi API Pihak Ketiga & Payment Gateway.</p>
           </div>
 
-          <div className="relative">
-            <div className="absolute -left-[31px] sm:-left-[35px] top-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#020617] border-2 border-slate-600" />
-            <h3 className="text-lg sm:text-xl font-bold text-white">2024</h3>
-            <p className="text-slate-400 mt-2 text-sm sm:text-base">Inisiasi Arsitektur Microservices.</p>
+          <div className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card-bg)] p-6 sm:p-7">
+            <span className="block w-10 h-1 rounded-full bg-[var(--color-accent)] mb-5" />
+            <h3 className="text-2xl sm:text-3xl font-bold text-[var(--color-foreground)]">2024</h3>
+            <p className="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">Inisiasi Arsitektur Microservices.</p>
           </div>
 
         </div>
@@ -85,12 +84,12 @@ export default function TentangSayaPage() {
 
       {/* Di Luar Layar */}
       <div>
-        <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-white">
+        <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-[var(--color-foreground)]">
           Di Luar <span className="text-[var(--color-primary)]">Layar</span>
         </h2>
-        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           <div className="p-5 sm:p-6 bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl">
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3 flex items-center gap-2">
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--color-foreground)] mb-2 sm:mb-3 flex items-center gap-2">
               <span className="text-[var(--color-primary)]">#</span> Open Source
             </h3>
             <p className="text-slate-400 text-sm leading-relaxed">
@@ -99,7 +98,7 @@ export default function TentangSayaPage() {
           </div>
 
           <div className="p-5 sm:p-6 bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl">
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3 flex items-center gap-2">
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--color-foreground)] mb-2 sm:mb-3 flex items-center gap-2">
               <span className="text-[var(--color-primary)]">#</span> Tech Blog
             </h3>
             <p className="text-slate-400 text-sm leading-relaxed">
@@ -107,8 +106,8 @@ export default function TentangSayaPage() {
             </p>
           </div>
 
-          <div className="p-5 sm:p-6 bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl sm:col-span-2">
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3 flex items-center gap-2">
+          <div className="p-5 sm:p-6 bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl">
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--color-foreground)] mb-2 sm:mb-3 flex items-center gap-2">
               <span className="text-[var(--color-primary)]">#</span> Cloud Native
             </h3>
             <p className="text-slate-400 text-sm leading-relaxed">

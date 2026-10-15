@@ -1,13 +1,34 @@
 import { notFound } from "next/navigation";
+import type { Project } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import Link from "next/link";
 import { ArrowLeft, Code, ExternalLink, Calendar, FolderGit2 } from "lucide-react";
+import { getSafeHttpsUrl } from "@/lib/external-links";
+import { legacySeedProjectTitles, sampleProjects } from "@/lib/sample-projects";
 
-// For App Router Next.js 14+ we need to use async params if necessary, but params is typically available directly.
-export default async function ProjectDetailPage({ params }: { params: { id: string } }) {
-  const project = await prisma.project.findUnique({
-    where: { id: params.id }
-  });
+const managedProjectTitles = new Set([
+  ...legacySeedProjectTitles,
+  ...sampleProjects.map((sampleProject) => sampleProject.title),
+]);
+
+export default async function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  let project: Project | null = null;
+
+  try {
+    project = await prisma.project.findUnique({ where: { id } });
+  } catch {
+    // Demo projects remain available while the local database is offline.
+  }
+
+  if (project && managedProjectTitles.has(project.title)) {
+    project = null;
+  }
+
+  if (!project) {
+    const sampleProject = sampleProjects.find((sample) => sample.id === id);
+    project = sampleProject ? { ...sampleProject, created_at: new Date() } : null;
+  }
 
   if (!project) {
     notFound();
@@ -18,9 +39,11 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
     month: "long",
     day: "numeric"
   });
+  const githubUrl = getSafeHttpsUrl(project.github_url);
+  const liveDemoUrl = getSafeHttpsUrl(project.live_demo_url);
 
   return (
-    <div className="container mx-auto px-4 sm:px-8 py-16 max-w-4xl">
+    <div className="site-container py-12 sm:py-16">
       <Link 
         href="/proyek" 
         className="inline-flex items-center gap-2 text-slate-400 hover:text-[var(--color-primary)] transition-colors mb-10"
@@ -29,24 +52,26 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
         Kembali ke Semua Proyek
       </Link>
 
-      <div className="bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-3xl overflow-hidden shadow-2xl">
+      <div className="bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-3xl overflow-hidden shadow-xl">
         {/* Header Section */}
-        <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-[#020617] flex items-center justify-center">
+        <div className="relative h-72 sm:h-[26rem] lg:h-[30rem] w-full overflow-hidden bg-[var(--color-surface)] flex items-center justify-center">
           {project.image_url ? (
             <div 
               className="absolute inset-0 bg-cover bg-center opacity-40"
               style={{ backgroundImage: `url(${project.image_url})` }}
             />
           ) : (
-            <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center" />
+            <div className="absolute inset-0 flex items-start justify-center bg-gradient-to-br from-[#f1cfab] via-[#e7d9be] to-[#c8ddd1] pt-8 text-[var(--color-secondary)]/35">
+              <FolderGit2 size={72} aria-hidden="true" />
+            </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-card-bg)] via-[var(--color-card-bg)]/80 to-transparent" />
           
           <div className="relative z-10 w-full p-8 sm:p-12 text-center mt-auto">
-            <span className="inline-block px-3 py-1 mb-4 bg-[#020617]/80 backdrop-blur border border-[var(--color-primary)]/50 rounded-full text-xs font-bold tracking-wider text-[var(--color-primary)] uppercase">
+            <span className="inline-block px-3 py-1 mb-4 bg-[var(--color-accent-soft)]/95 backdrop-blur border border-[var(--color-accent)]/50 rounded-full text-xs font-bold tracking-wider text-[var(--color-foreground)] uppercase">
               {project.category}
             </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--color-foreground)] mb-4">
               {project.title}
             </h1>
             <p className="text-lg text-slate-300 max-w-2xl mx-auto">
@@ -56,74 +81,73 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
         </div>
 
         {/* Content Section */}
-        <div className="p-8 sm:p-12">
+        <div className="p-6 sm:p-10 lg:p-14">
           
           {/* Metadata Bar */}
           <div className="flex flex-wrap items-center gap-6 pb-8 border-b border-slate-800 mb-8">
             <div className="flex items-center gap-2 text-slate-400">
               <Calendar size={18} className="text-[var(--color-primary)]" />
-              <span className="text-sm">{formattedDate}</span>
-            </div>
-            <div className="flex items-center gap-2 text-slate-400">
-              <FolderGit2 size={18} className="text-[var(--color-primary)]" />
-              <span className="text-sm">Production Ready</span>
+              <span className="text-sm">Ditambahkan ke portofolio pada {formattedDate}</span>
             </div>
           </div>
 
-          {/* Main Description */}
-          <div className="mb-12">
-            <h2 className="text-2xl font-bold text-white mb-4">Tentang Proyek</h2>
-            <div className="prose prose-invert max-w-none text-slate-300 leading-relaxed space-y-4">
-              <p>{project.full_description}</p>
-            </div>
-          </div>
-
-          {/* Tech Stack */}
-          <div className="mb-12">
-            <h2 className="text-2xl font-bold text-white mb-4">Teknologi yang Digunakan</h2>
-            <div className="flex flex-wrap gap-3">
-              {project.tech_stack.map(tech => (
-                <span 
-                  key={tech} 
-                  className="px-4 py-2 bg-[#020617] border border-[var(--color-primary)]/30 rounded-lg text-sm font-medium text-cyan-100 hover:border-[var(--color-primary)] hover:glow-cyan transition-colors cursor-default"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Action Links */}
-          <div className="flex flex-col sm:flex-row gap-4 pt-8 border-t border-slate-800">
-            {project.github_url && (
-              <a 
-                href={project.github_url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-slate-800 text-white font-semibold transition-all hover:bg-slate-700 hover:-translate-y-1"
-              >
-                <Code size={20} />
-                Lihat Source Code
-              </a>
-            )}
-            {project.live_demo_url && (
-              <a 
-                href={project.live_demo_url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[var(--color-primary)] text-[#020617] font-semibold transition-all hover:glow-cyan hover:-translate-y-1"
-              >
-                Kunjungi Live Demo
-                <ExternalLink size={20} />
-              </a>
-            )}
-            {!project.github_url && !project.live_demo_url && (
-              <div className="w-full text-center p-4 bg-slate-800/50 rounded-xl text-slate-500 text-sm">
-                Akses source code atau demo bersifat private / internal.
+          <div className="grid lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.8fr)] gap-10 xl:gap-16">
+            {/* Main Description */}
+            <section>
+              <h2 className="text-2xl font-bold text-[var(--color-foreground)] mb-4">Tentang Proyek</h2>
+              <div className="prose max-w-4xl text-slate-300 leading-relaxed space-y-4">
+                <p>{project.full_description}</p>
               </div>
-            )}
-          </div>
+            </section>
 
+            <aside className="flex flex-col gap-8 lg:border-l lg:border-slate-800 lg:pl-8 xl:pl-12">
+              {/* Tech Stack */}
+              <section>
+                <h2 className="text-xl sm:text-2xl font-bold text-[var(--color-foreground)] mb-4">Teknologi yang Digunakan</h2>
+                <div className="flex flex-wrap gap-3">
+                  {project.tech_stack.map(tech => (
+                    <span
+                      key={tech}
+                      className="px-4 py-2 bg-[var(--color-secondary-soft)] border border-[var(--color-secondary)]/20 rounded-lg text-sm font-medium text-[var(--color-secondary)] hover:border-[var(--color-secondary)] transition-colors cursor-default"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </section>
+
+              {/* Action Links */}
+              <section className="flex flex-col gap-4">
+                {githubUrl && (
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-slate-800 text-[var(--color-foreground)] font-semibold transition-all hover:bg-slate-700 hover:-translate-y-1"
+                  >
+                    <Code size={20} />
+                    Lihat Source Code
+                  </a>
+                )}
+                {liveDemoUrl && (
+                  <a
+                    href={liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[var(--color-primary)] text-[var(--color-primary-foreground)] font-semibold transition-all hover:glow-cyan hover:-translate-y-1"
+                  >
+                    Kunjungi Live Demo
+                    <ExternalLink size={20} />
+                  </a>
+                )}
+                {!githubUrl && !liveDemoUrl && (
+                  <div className="w-full text-center p-4 bg-slate-800/50 rounded-xl text-slate-500 text-sm">
+                    Belum ada tautan publik untuk proyek ini.
+                  </div>
+                )}
+              </section>
+            </aside>
+          </div>
         </div>
       </div>
     </div>

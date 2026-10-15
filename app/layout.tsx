@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Muhammad Ibnu Wafdan | Professional Portfolio",
-  description: "Professional software engineer in Backend & Frontend Architecture",
+  description: "Portfolio Muhammad Ibnu Wafdan, software engineer dengan fokus pada arsitektur backend dan frontend.",
 };
 
 export default function RootLayout({
@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="id">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Navbar />
         <main className="flex-1 flex flex-col">

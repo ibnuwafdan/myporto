@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020617; /* deep slate-950 */
-  --foreground: #f8fafc; /* slate-50 */
-  color-scheme: dark;
+  --background: #f3eadb;
+  --foreground: #26322f;
+  color-scheme: light;
 }
 
 @theme {
@@ -11,12 +11,45 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  
-  /* Custom Theme Colors */
-  --color-primary: #06b6d4; /* cyan-500 */
-  --color-primary-glow: rgba(6, 182, 212, 0.5);
-  --color-card-bg: rgba(15, 23, 42, 0.5); /* slate-900 / 50% */
-  --color-card-border: #1e293b; /* slate-800 */
+
+  /* Warm editorial palette: terracotta, teal, and a little ochre. */
+  --color-primary: #b65438;
+  --color-primary-foreground: #fffaf2;
+  --color-primary-soft: #f2ded3;
+  --color-primary-glow: rgba(182, 84, 56, 0.17);
+  --color-secondary: #2c756d;
+  --color-secondary-soft: #dcebe4;
+  --color-secondary-glow: rgba(44, 117, 109, 0.14);
+  --color-accent: #dda944;
+  --color-accent-foreground: #493414;
+  --color-accent-soft: #f6e8c5;
+  --color-panel: #1f4c46;
+  --color-panel-foreground: #fff8eb;
+  --color-panel-muted: #d7e3dc;
+  --color-panel-border: #39665e;
+  --color-panel-accent: #f1c96a;
+  --color-card-bg: #fffaf2;
+  --color-card-border: #e1d1ba;
+  --color-surface: #fffaf2;
+  --color-muted-surface: #ede4d6;
+
+  /* Rebalance the slate palette for the light theme. */
+  --color-white: #ffffff;
+  --color-slate-50: #faf5ec;
+  --color-slate-100: #f1e8d9;
+  --color-slate-200: #344440;
+  --color-slate-300: #46554f;
+  --color-slate-400: #606b63;
+  --color-slate-500: #70776c;
+  --color-slate-600: #938d7f;
+  --color-slate-700: #d2c3ad;
+  --color-slate-800: #e1d4c2;
+  --color-slate-900: #eee4d5;
+  --color-slate-950: #e5d9c7;
+  --color-green-400: #467b55;
+  --color-green-500: #54845d;
+  --color-blue-500: #765f9c;
+  --color-orange-500: #c0832c;
 }
 
 body {
@@ -26,11 +59,17 @@ body {
   @apply antialiased min-h-screen flex flex-col;
 }
 
+.site-container {
+  width: calc(100% - clamp(2rem, 5vw, 7rem));
+  max-width: 1760px;
+  margin-inline: auto;
+}
+
 /* Custom Utilities */
 @utility glow-cyan {
-  box-shadow: 0 0 20px var(--color-primary-glow);
+  box-shadow: 0 8px 24px var(--color-primary-glow);
 }
 
 @utility text-glow {
-  text-shadow: 0 0 10px var(--color-primary-glow);
+  text-shadow: none;
 }
