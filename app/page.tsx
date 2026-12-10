@@ -1,139 +1,527 @@
-import { ArrowRight, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Code2,
+  Compass,
+  Database,
+  Layout,
+  Mail,
+  Radar,
+  Sparkles,
+  Terminal,
+  Wrench,
+} from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import type { Metadata } from "next";
+import prisma from "@/lib/prisma";
+import { readProjectsJson } from "@/lib/projects-data";
+import FloatingProfile from "@/components/sections/FloatingProfile";
+import ProjectsSection from "@/components/sections/ProjectsSection";
+import ContactSection from "@/components/sections/ContactSection";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Beranda",
+  description:
+    "Portofolio Muhammad Ibnu Wafdan, Junior Software Developer yang mengerjakan website responsif dengan Next.js, TypeScript, dan Tailwind CSS.",
+  openGraph: {
+    title: "Beranda | Muhammad Ibnu Wafdan",
+    description:
+      "Portofolio Muhammad Ibnu Wafdan, Junior Software Developer yang mengerjakan website responsif dengan Next.js, TypeScript, dan Tailwind CSS.",
+    url: "/",
+  },
+};
+
+const principles = [
+  {
+    title: "Antarmuka Responsif",
+    description:
+      "Menjaga tampilan tetap rapi di layar ponsel maupun desktop, mulai dari ukuran huruf, jarak antar elemen, sampai kontras warna.",
+    icon: Layout,
+    tag: "Frontend",
+  },
+  {
+    title: "Struktur Kode Teratur",
+    description:
+      "Memecah halaman menjadi komponen kecil dengan tipe TypeScript yang jelas supaya mudah dirawat ketika ada perubahan fitur.",
+    icon: Code2,
+    tag: "TypeScript",
+  },
+  {
+    title: "Belajar Lewat Praktik",
+    description:
+      "Setiap teknologi baru langsung dicoba ke studi kasus kecil, dari rancangan tampilan sampai koneksi database PostgreSQL.",
+    icon: Sparkles,
+    tag: "Eksplorasi",
+  },
+];
+
+const timeline = [
+  {
+    year: "2026",
+    badge: "Saat Ini",
+    title: "Next.js, Prisma, & PostgreSQL",
+    desc: "Membangun portofolio dengan App Router, Prisma ORM, dan PostgreSQL, termasuk validasi form kontak dan optimasi aset.",
+  },
+  {
+    year: "2025",
+    badge: "Pendalaman",
+    title: "TypeScript & Proyek UMKM",
+    desc: "Mendalami TypeScript dan Tailwind CSS sambil membuat berbagai studi kasus katalog produk, profil usaha, dan landing page.",
+  },
+  {
+    year: "2024",
+    badge: "Awal Mula",
+    title: "Fondasi Web Development",
+    desc: "Memulai dari dasar HTML5, CSS Grid dan Flexbox, logika JavaScript, hingga pengenalan komponen interaktif dengan React.",
+  },
+];
+
+const interests = [
+  {
+    icon: Compass,
+    title: "Baca Dokumentasi & Uji Coba",
+    desc: "Mempelajari dokumentasi resmi framework baru lalu langsung membuat prototipe kecil di waktu luang.",
+  },
+  {
+    icon: BookOpen,
+    title: "Diskusi & Referensi",
+    desc: "Mengikuti forum developer web dan melihat bagaimana tim lain memecahkan masalah tata letak maupun performa.",
+  },
+  {
+    icon: Award,
+    title: "Uji di Studi Kasus Nyata",
+    desc: "Mengubah teori menjadi halaman yang benar-benar bisa dibuka dan dicek responsivitasnya di berbagai ukuran layar.",
+  },
+];
+
+const fallbackSkillCategories = [
+  {
+    category_name: "Frontend & UI",
+    icon: Code2,
+    skills: [
+      { skill_name: "Tailwind CSS & Responsive Design", proficiency_percentage: 88 },
+      { skill_name: "React & Next.js (App Router)", proficiency_percentage: 80 },
+      { skill_name: "JavaScript (ES6+) & TypeScript", proficiency_percentage: 78 },
+      { skill_name: "HTML5 & Semantic Structure", proficiency_percentage: 85 },
+    ],
+  },
+  {
+    category_name: "Backend & Database",
+    icon: Database,
+    skills: [
+      { skill_name: "Node.js & Next.js API Routes", proficiency_percentage: 75 },
+      { skill_name: "PostgreSQL & Relational Data", proficiency_percentage: 72 },
+      { skill_name: "Prisma ORM", proficiency_percentage: 74 },
+      { skill_name: "REST API & JSON Handling", proficiency_percentage: 80 },
+    ],
+  },
+  {
+    category_name: "Tools & Workflow",
+    icon: Terminal,
+    skills: [
+      { skill_name: "Git & Version Control (GitHub)", proficiency_percentage: 82 },
+      { skill_name: "VS Code & Debugging Tools", proficiency_percentage: 85 },
+      { skill_name: "Postman (API Testing)", proficiency_percentage: 78 },
+      { skill_name: "Deployment di Vercel", proficiency_percentage: 80 },
+    ],
+  },
+];
+
+async function getSkillCategories() {
+  try {
+    const categories = await Promise.race([
+      prisma.skillCategory.findMany({
+        include: {
+          skills: {
+            orderBy: { proficiency_percentage: "desc" },
+          },
+        },
+      }),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Database query timeout")), 2500)
+      ),
+    ]);
+    return categories.length > 0 ? categories : fallbackSkillCategories;
+  } catch {
+    return fallbackSkillCategories;
+  }
+}
+
+const workflowTools = [
+  { name: "Git & GitHub", desc: "Pelacakan versi & kolaborasi" },
+  { name: "VS Code", desc: "Editor utama & debugging" },
+  { name: "Postman", desc: "Pengujian endpoint API" },
+  { name: "Vercel", desc: "Deployment & preview branch" },
+  { name: "Figma", desc: "Inspeksi ukuran & ekspor aset" },
+];
+
+const techRadar = [
+  {
+    name: "Utama (Adopt)",
+    note: "Dipakai sehari-hari",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React", "PostgreSQL", "Prisma ORM"],
+    dot: "bg-[var(--signal-success)]",
+    badge: "bg-[var(--signal-success-soft)] text-[var(--signal-success)] border-[var(--signal-success)]/25",
+  },
+  {
+    name: "Mendalam (Trial)",
+    note: "Sedang intensif dipelajari",
+    technologies: ["Next-Auth", "Zod Validation", "Server Actions", "Docker Dasar"],
+    dot: "bg-[var(--periwinkle)]",
+    badge: "bg-[var(--periwinkle-soft)] text-[var(--periwinkle)] border-[var(--periwinkle)]/25",
+  },
+  {
+    name: "Eksplorasi (Assess)",
+    note: "Daftar belajar berikutnya",
+    technologies: ["AI SDK / Prompt Engineering", "Redis Caching", "Supabase", "Hono.js"],
+    dot: "bg-[var(--accent)]",
+    badge: "bg-[var(--accent-soft)] text-[var(--accent-hover)] border-[var(--accent)]/25",
+  },
+];
+
+export default async function Home() {
+  const [skillCategories, initialProjects] = await Promise.all([
+    getSkillCategories(),
+    readProjectsJson(),
+  ]);
+
   return (
-    <div className="flex-1 w-full relative overflow-hidden flex flex-col justify-center min-h-[calc(100vh-4rem)] py-12 sm:py-16">
-      {/* Background abstract gradients */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[var(--color-primary-glow)] rounded-full blur-[120px] opacity-30 pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-[var(--color-secondary-glow)] rounded-full blur-[100px] opacity-30 pointer-events-none" />
-
-      <div className="site-container grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-12 2xl:gap-20 items-center z-10">
-
-        {/* Left Content */}
-        <div className="flex flex-col gap-5 sm:gap-6 text-center lg:text-left order-2 lg:order-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-accent-soft)] border border-[var(--color-accent)]/40 w-fit mx-auto lg:mx-0">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-primary)]" />
-            <span className="text-xs font-medium text-slate-300">Terbuka untuk peluang baru</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Halo, saya <br />
-            <span className="text-[var(--color-primary)] text-glow">Muhammad Ibnu Wafdan</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            <span className="text-slate-200 font-medium">Junior Software Developer</span> yang berfokus pada pengembangan website. Senang membuat tampilan yang responsif, rapi, dan mudah digunakan.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2 sm:mt-4 justify-center lg:justify-start">
-            <Link
-              href="/proyek"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[var(--color-primary)] text-[var(--color-primary-foreground)] font-semibold transition-all hover:glow-cyan hover:-translate-y-1 text-sm sm:text-base"
-            >
-              <ArrowRight size={18} />
-              Lihat Proyek
-            </Link>
-
-            <Link
-              href="/kontak"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-transparent border-2 border-[var(--color-secondary)] text-[var(--color-secondary)] font-semibold transition-all hover:bg-[var(--color-secondary-soft)] hover:text-[var(--color-secondary)] text-sm sm:text-base"
-            >
-              Hubungi Saya
-              <Mail size={18} />
-            </Link>
-          </div>
-
-          {/* Profile metrics */}
-          <div className="grid grid-cols-1 gap-3 border-t border-[var(--color-card-border)] pt-6 sm:mt-4 sm:grid-cols-3 sm:gap-4 sm:pt-8">
-            {[
-              { number: "5+", title: "Tahun Pengalaman" },
-              { number: "20+", title: "Klien Global" },
-              { number: "100+", title: "Jejaring Profesional" },
-            ].map((metric) => (
-              <div
-                key={metric.title}
-                className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card-bg)] p-4 shadow-sm transition-colors hover:border-[var(--color-primary)]/50 sm:p-4"
-              >
-                <span className="block text-2xl font-bold text-[var(--color-foreground)] sm:text-3xl">{metric.number}</span>
-                <span className="mt-1 block text-xs leading-relaxed text-slate-500 sm:text-sm">{metric.title}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Right Content - Profile Image */}
-        <div className="flex justify-center lg:justify-end relative order-1 lg:order-2">
-          <div className="relative w-[220px] h-[280px] sm:w-[280px] sm:h-[360px] md:w-[340px] md:h-[430px] lg:w-[380px] lg:h-[480px] 2xl:w-[440px] 2xl:h-[540px] rounded-2xl border border-[var(--color-primary)]/50 bg-[var(--color-card-bg)] backdrop-blur-sm p-3 sm:p-4 overflow-hidden glow-cyan group hover:-translate-y-2 transition-transform duration-500 ease-out">
-            <div className="absolute inset-0 bg-gradient-to-t from-[#28352e] via-transparent to-transparent z-10 opacity-50" />
-
-            <div className="w-full h-full rounded-xl bg-slate-800 flex items-center justify-center overflow-hidden relative">
-              <Image
-                src="/profile-portrait-final.png"
-                alt="Muhammad Ibnu Wafdan"
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 640px) 220px, (max-width: 768px) 280px, (max-width: 1024px) 340px, (max-width: 1536px) 380px, 440px"
-                fill
-                unoptimized
-                priority
-              />
+    <div className="flex-1 w-full">
+      {/* ═══════════════════════════════════════
+          1. Beranda / Hero
+      ═══════════════════════════════════════ */}
+      <section id="beranda" className="scroll-mt-16 site-container py-12 sm:py-16 lg:py-20">
+        <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-10 lg:gap-14 items-center">
+          <div className="anim-hero-reveal flex flex-col gap-6 order-2 lg:order-1 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-8">
+            <div className="inline-flex items-center gap-2.5 text-sm font-medium text-[var(--accent-hover)] w-fit">
+              <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+              <span>Terbuka untuk peluang baru</span>
             </div>
 
+            <div className="space-y-3">
+              <p className="text-sm font-mono text-[var(--periwinkle)]">
+                Junior Software Developer
+              </p>
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold text-[var(--ink-primary)] leading-[1.08]">
+                Membangun website yang rapi, responsif, dan nyaman dipakai.
+              </h1>
+            </div>
+
+            <p className="text-base sm:text-lg text-[var(--ink-secondary)] max-w-[58ch] leading-relaxed">
+              Saya <strong className="font-semibold text-[var(--ink-primary)]">Muhammad Ibnu Wafdan</strong>, Junior Software Developer di Indonesia yang sehari-hari mengerjakan antarmuka web dengan Next.js, TypeScript, dan Tailwind CSS.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/#proyek"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)] font-semibold text-sm sm:text-base hover:bg-[var(--accent-hover)] transition-colors"
+              >
+                <span>Jelajahi proyek</span>
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+
+              <Link
+                href="/#kontak"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] font-semibold text-sm sm:text-base hover:bg-[var(--bg-subtle)] transition-colors"
+              >
+                <Mail size={17} aria-hidden="true" />
+                <span>Hubungi saya</span>
+              </Link>
+            </div>
+          </div>
+
+          <FloatingProfile />
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          2. Tentang Saya
+      ═══════════════════════════════════════ */}
+      <section
+        id="tentang-saya"
+        aria-labelledby="tentang-heading"
+        className="scroll-mt-16 border-t border-[var(--border-hairline)] py-16 sm:py-20"
+      >
+        <div className="site-container space-y-12">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-8">
+            <p className="text-sm font-mono text-[var(--periwinkle)] mb-2">
+              Profil &amp; Perjalanan
+            </p>
+            <h2 id="tentang-heading" className="text-3xl sm:text-4xl font-bold text-[var(--ink-primary)] mb-4">
+              Tentang Saya
+            </h2>
+            <p className="text-base text-[var(--ink-secondary)] leading-relaxed max-w-[65ch]">
+              Saya mulai belajar web dari HTML dan CSS polos pada 2024, lalu berlanjut ke ekosistem Next.js dan TypeScript untuk membangun tampilan yang terstruktur serta mudah dirawat.
+            </p>
+          </div>
+
+          {/* Prinsip Kerja */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {principles.map((item) => {
+              const IconComp = item.icon;
+              return (
+                <article
+                  key={item.title}
+                  className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-7"
+                >
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="p-2.5 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-hover)]">
+                      <IconComp size={20} aria-hidden="true" />
+                    </div>
+                    <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--periwinkle-soft)] text-[var(--periwinkle)]">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-[var(--ink-primary)] mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                    {item.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Linimasa Belajar */}
+          <div>
+            <h3 className="text-xl sm:text-2xl font-bold text-[var(--ink-primary)] mb-6">
+              Perjalanan belajar
+            </h3>
+            <ol className="relative border-l border-[var(--border-strong)] ml-3 pl-7 sm:pl-10 space-y-6">
+              {timeline.map((step) => (
+                <li key={step.year} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[33px] sm:-left-[45px] top-6 w-2.5 h-2.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-canvas)]"
+                  />
+                  <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6">
+                    <div className="flex flex-wrap items-center gap-3 mb-2">
+                      <span className="text-xl font-bold font-mono text-[var(--ink-primary)]">
+                        {step.year}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent-hover)] text-xs font-semibold">
+                        {step.badge}
+                      </span>
+                    </div>
+                    <h4 className="text-base sm:text-lg font-bold text-[var(--ink-primary)] mb-1.5">
+                      {step.title}
+                    </h4>
+                    <p className="text-sm text-[var(--ink-secondary)] leading-relaxed max-w-[65ch]">
+                      {step.desc}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Aktivitas */}
+          <div className="grid sm:grid-cols-3 gap-6">
+            {interests.map((habit) => {
+              const IconC = habit.icon;
+              return (
+                <article
+                  key={habit.title}
+                  className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-[var(--periwinkle-soft)] text-[var(--periwinkle)] flex items-center justify-center mb-4">
+                    <IconC size={20} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base font-bold text-[var(--ink-primary)] mb-2">
+                    {habit.title}
+                  </h3>
+                  <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                    {habit.desc}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </div>
+      </section>
 
-      </div>
+      {/* ═══════════════════════════════════════
+          3. Keahlian & Teknologi
+      ═══════════════════════════════════════ */}
+      <section
+        id="keahlian"
+        aria-labelledby="keahlian-heading"
+        className="scroll-mt-16 border-t border-[var(--border-hairline)] py-16 sm:py-20"
+      >
+        <div className="site-container space-y-12">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-8">
+            <p className="text-sm font-mono text-[var(--periwinkle)] mb-2">
+              Keahlian Teknis
+            </p>
+            <h2 id="keahlian-heading" className="text-3xl sm:text-4xl font-bold text-[var(--ink-primary)] mb-3">
+              Teknologi &amp; Perangkat
+            </h2>
+            <p className="text-base text-[var(--ink-secondary)] leading-relaxed max-w-[65ch]">
+              Daftar teknologi dan perangkat yang saya gunakan saat membangun serta menguji antarmuka web.
+            </p>
+          </div>
 
-      {/* Major Highlight & Current Focus */}
-      <div className="site-container mt-16 sm:mt-24 mb-8 sm:mb-12 z-10 relative">
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid lg:grid-cols-3 gap-6">
+            {skillCategories.map((category, idx) => (
+              <article
+                key={idx}
+                className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-[var(--border-hairline)]">
+                    <h3 className="text-lg font-bold text-[var(--ink-primary)]">
+                      {category.category_name}
+                    </h3>
+                    <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--periwinkle-soft)] text-[var(--periwinkle)]">
+                      {category.skills.length} topik
+                    </span>
+                  </div>
 
-          {/* Learning Highlight */}
-          <div className="md:col-span-2 relative group rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card-bg)] p-6 sm:p-8 overflow-hidden shadow-sm hover:border-[var(--color-primary)]/50 transition-colors">
-            <div aria-hidden="true" className="absolute top-0 right-0 w-48 h-48 bg-[var(--color-primary-soft)] rounded-full blur-[70px] opacity-70 group-hover:opacity-90 transition-opacity" />
-            <div className="relative z-10">
-              <div className="inline-block px-3 py-1 mb-4 rounded-full bg-[var(--color-primary-soft)] border border-[var(--color-primary)]/20 text-[var(--color-primary)] text-xs font-bold tracking-wider uppercase">
-                Fokus Belajar
+                  <div className="space-y-5">
+                    {category.skills.map((skill, sIdx) => (
+                      <div key={sIdx} className="space-y-2">
+                        <div className="flex justify-between items-baseline gap-2 text-sm">
+                          <span className="font-medium text-[var(--ink-primary)]">
+                            {skill.skill_name}
+                          </span>
+                          <span className="font-mono text-xs font-semibold text-[var(--accent-hover)] shrink-0">
+                            {skill.proficiency_percentage}%
+                          </span>
+                        </div>
+
+                        <div
+                          role="progressbar"
+                          aria-label={`Tingkat kemahiran ${skill.skill_name}`}
+                          aria-valuenow={skill.proficiency_percentage}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          className="w-full h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden"
+                        >
+                          <div
+                            className="h-full rounded-full bg-[var(--accent)]"
+                            style={{ width: `${skill.proficiency_percentage}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="mt-7 pt-4 border-t border-[var(--border-hairline)] text-xs text-[var(--ink-muted)]">
+                  Dipakai di studi kasus proyek
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-6 items-stretch">
+            {/* Alat Kerja */}
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div className="flex items-start justify-between gap-4 mb-6">
+                  <div>
+                    <h3 className="text-lg font-bold text-[var(--ink-primary)]">
+                      Alat kerja harian
+                    </h3>
+                    <p className="text-sm text-[var(--ink-muted)] mt-1">
+                      Perangkat lunak penunjang penulisan dan pengujian kode.
+                    </p>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-hover)]">
+                    <Wrench size={18} aria-hidden="true" />
+                  </div>
+                </div>
+
+                <ul className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                  {workflowTools.map((tool) => (
+                    <li key={tool.name} className="py-3.5 flex items-center justify-between gap-4">
+                      <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                        {tool.name}
+                      </span>
+                      <span className="text-xs text-[var(--ink-muted)] text-right">
+                        {tool.desc}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[var(--color-foreground)] mb-3 sm:mb-4">
-                Mengenal AI untuk Pengembangan Web
-              </h2>
-              <p className="text-slate-500 leading-relaxed text-sm sm:text-base max-w-2xl">
-                Saat ini saya sedang mempelajari dasar kecerdasan buatan dan mencoba memahami bagaimana teknologi AI bisa menjadi fitur yang bermanfaat di website, dimulai dari eksperimen kecil dan proyek latihan.
+
+              <p className="mt-6 text-xs text-[var(--ink-muted)]">
+                Alat kerja harian yang rutin dipakai
+              </p>
+            </div>
+
+            {/* Radar Teknologi */}
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div className="flex items-start justify-between gap-4 mb-6">
+                  <div>
+                    <h3 className="text-lg font-bold text-[var(--ink-primary)]">
+                      Radar teknologi
+                    </h3>
+                    <p className="text-sm text-[var(--ink-muted)] mt-1">
+                      Pengelompokan berdasarkan intensitas penggunaan dan eksplorasi.
+                    </p>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-[var(--periwinkle-soft)] text-[var(--periwinkle)]">
+                    <Radar size={18} aria-hidden="true" />
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {techRadar.map((stage) => (
+                    <div
+                      key={stage.name}
+                      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div className="flex items-center gap-2">
+                          <span className={`w-2 h-2 rounded-full ${stage.dot}`} aria-hidden="true" />
+                          <h4 className="text-sm font-bold text-[var(--ink-primary)]">
+                            {stage.name}
+                          </h4>
+                        </div>
+                        <span className="text-xs text-[var(--ink-muted)]">
+                          {stage.note}
+                        </span>
+                      </div>
+
+                      <ul className="flex flex-wrap gap-2">
+                        {stage.technologies.map((tech) => (
+                          <li
+                            key={tech}
+                            className={`rounded-md border px-2.5 py-1 text-xs font-mono font-medium ${stage.badge}`}
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <p className="mt-6 text-xs text-[var(--ink-muted)]">
+                Menyesuaikan kebutuhan proyek yang dikerjakan
               </p>
             </div>
           </div>
-
-          {/* Learning Plan */}
-          <div className="md:col-span-1 relative overflow-hidden rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card-bg)] p-6 shadow-sm sm:p-8 flex flex-col justify-center">
-            <div aria-hidden="true" className="absolute right-0 top-0 h-24 w-24 rounded-full bg-[var(--color-primary-soft)]/80 blur-2xl" />
-            <div className="relative">
-              <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/20 bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary)]">
-                Langkah berikutnya
-              </span>
-              <h3 className="text-lg sm:text-xl font-bold text-[var(--color-foreground)] mb-3 sm:mb-4">
-                Rencana Belajar
-            </h3>
-              <ul className="space-y-3 text-sm text-slate-500">
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-primary)]" aria-hidden="true" />
-                  Memahami dasar AI dan penggunaan prompt
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-primary)]" aria-hidden="true" />
-                  Mencoba integrasi API AI secara sederhana
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-primary)]" aria-hidden="true" />
-                  Membuat fitur kecil dan mengevaluasi hasilnya
-                </li>
-              </ul>
-            </div>
-          </div>
-
         </div>
-      </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          4. Proyek
+      ═══════════════════════════════════════ */}
+      <ProjectsSection initialProjects={initialProjects} />
+
+      {/* ═══════════════════════════════════════
+          5. Kontak
+      ═══════════════════════════════════════ */}
+      <ContactSection />
     </div>
   );
 }

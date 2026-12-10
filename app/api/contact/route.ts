@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import { headers } from "next/headers";
 import nodemailer from "nodemailer";
 import { z } from "zod";
+import { rateLimit } from "@/lib/rate-limit";
 
 const contactMessageSchema = z.object({
   name: z.string().trim().min(1).max(100).regex(/^[^\r\n]+$/),
@@ -21,6 +23,35 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(request: Request) {
+  // ---- Rate limiting: max 3 requests per 10 minutes per IP ----
+  const headersList = await headers();
+  const forwarded = headersList.get("x-forwarded-for");
+  const ip = forwarded ? forwarded.split(",")[0].trim() : "unknown";
+
+  const { success, remaining, resetAt } = rateLimit(ip, {
+    limit: 3,
+    windowMs: 10 * 60 * 1000, // 10 minutes
+  });
+
+  if (!success) {
+    const retryAfterSec = Math.ceil((resetAt - Date.now()) / 1000);
+    return NextResponse.json(
+      {
+        success: false,
+        error: `Terlalu banyak permintaan. Silakan coba lagi dalam ${Math.ceil(retryAfterSec / 60)} menit.`,
+      },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(retryAfterSec),
+          "X-RateLimit-Limit": "3",
+          "X-RateLimit-Remaining": "0",
+        },
+      },
+    );
+  }
+  // ---- End rate limiting ----
+
   try {
     let body: unknown;
     try {
@@ -92,7 +123,10 @@ export async function POST(request: Request) {
       `,
     });
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json(
+      { success: true },
+      { headers: { "X-RateLimit-Remaining": String(remaining) } },
+    );
   } catch (error) {
     console.error("Email send error:", error);
     return NextResponse.json(

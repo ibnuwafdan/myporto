@@ -1,209 +1,282 @@
 import type { Metadata } from "next";
-import { Radar, Wrench } from "lucide-react";
+import { Radar, Wrench, Code2, Database, Terminal } from "lucide-react";
+import prisma from "@/lib/prisma";
 
 export const metadata: Metadata = {
-  title: "Keahlian | Muhammad Ibnu Wafdan",
-  description: "Matriks keahlian teknis dan teknologi",
+  title: "Keahlian & Teknologi",
+  description:
+    "Perangkat dan teknologi yang digunakan Muhammad Ibnu Wafdan saat membangun aplikasi web: Next.js, TypeScript, Tailwind CSS, dan PostgreSQL.",
+  openGraph: {
+    title: "Keahlian & Teknologi | Muhammad Ibnu Wafdan",
+    description:
+      "Perangkat dan teknologi yang digunakan Muhammad Ibnu Wafdan saat membangun aplikasi web.",
+    url: "/keahlian",
+  },
 };
 
-const skillCategories = [
+const fallbackSkillCategories = [
   {
-    category_name: "Web Development",
+    category_name: "Frontend & UI",
+    icon: Code2,
     skills: [
-      { skill_name: "Next.js & React", proficiency_percentage: 95 },
-      { skill_name: "TypeScript", proficiency_percentage: 90 },
-      { skill_name: "Tailwind CSS", proficiency_percentage: 95 },
-      { skill_name: "Node.js", proficiency_percentage: 85 },
-    ]
+      { skill_name: "Tailwind CSS & Responsive Design", proficiency_percentage: 88 },
+      { skill_name: "React & Next.js (App Router)", proficiency_percentage: 80 },
+      { skill_name: "JavaScript (ES6+) & TypeScript", proficiency_percentage: 78 },
+      { skill_name: "HTML5 & Semantic Structure", proficiency_percentage: 85 },
+    ],
   },
   {
-    category_name: "Cloud & Infrastructure",
+    category_name: "Backend & Database",
+    icon: Database,
     skills: [
-      { skill_name: "AWS / Google Cloud", proficiency_percentage: 80 },
-      { skill_name: "Docker & Kubernetes", proficiency_percentage: 75 },
-      { skill_name: "CI/CD Pipelines", proficiency_percentage: 85 },
-      { skill_name: "Linux Administration", proficiency_percentage: 80 },
-    ]
+      { skill_name: "Node.js & Next.js API Routes", proficiency_percentage: 75 },
+      { skill_name: "PostgreSQL & Relational Data", proficiency_percentage: 72 },
+      { skill_name: "Prisma ORM", proficiency_percentage: 74 },
+      { skill_name: "REST API & JSON Handling", proficiency_percentage: 80 },
+    ],
   },
   {
-    category_name: "Database & Architecture",
+    category_name: "Tools & Workflow",
+    icon: Terminal,
     skills: [
-      { skill_name: "PostgreSQL & Prisma", proficiency_percentage: 90 },
-      { skill_name: "Redis Caching", proficiency_percentage: 85 },
-      { skill_name: "Microservices", proficiency_percentage: 80 },
-      { skill_name: "System Design", proficiency_percentage: 85 },
-    ]
-  }
+      { skill_name: "Git & Version Control (GitHub)", proficiency_percentage: 82 },
+      { skill_name: "VS Code & Debugging Tools", proficiency_percentage: 85 },
+      { skill_name: "Postman (API Testing)", proficiency_percentage: 78 },
+      { skill_name: "Deployment di Vercel", proficiency_percentage: 80 },
+    ],
+  },
 ];
 
-const workflowTools = ["Git", "GitHub Actions", "Docker", "Postman", "Agile/Jira"];
+async function getSkillCategories() {
+  try {
+    const categories = await Promise.race([
+      prisma.skillCategory.findMany({
+        include: {
+          skills: {
+            orderBy: { proficiency_percentage: "desc" },
+          },
+        },
+      }),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Database query timeout")), 2500)
+      ),
+    ]);
+    return categories.length > 0 ? categories : fallbackSkillCategories;
+  } catch {
+    return fallbackSkillCategories;
+  }
+}
+
+const workflowTools = [
+  { name: "Git & GitHub", desc: "Pelacakan versi & kolaborasi" },
+  { name: "VS Code", desc: "Editor utama & debugging" },
+  { name: "Postman", desc: "Pengujian endpoint API" },
+  { name: "Vercel", desc: "Deployment & preview branch" },
+  { name: "Figma", desc: "Inspeksi ukuran & ekspor aset" },
+];
 
 const techRadar = [
   {
-    name: "Adopt",
-    note: "Teknologi yang menjadi pilihan utama",
-    technologies: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS", "TypeScript"],
-    dot: "bg-emerald-600",
-    card: "border-emerald-200 bg-emerald-50/70",
-    badge: "border-emerald-200 bg-white/80 text-emerald-900",
+    name: "Utama (Adopt)",
+    note: "Dipakai sehari-hari",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React", "PostgreSQL", "Prisma ORM"],
+    dot: "bg-[var(--signal-success)]",
+    badge: "bg-[var(--signal-success-soft)] text-[var(--signal-success)] border-[var(--signal-success)]/25",
   },
   {
-    name: "Trial",
-    note: "Teknologi yang sedang dicoba",
-    technologies: ["GraphQL", "Prisma ORM", "Redis", "WebSockets"],
-    dot: "bg-violet-600",
-    card: "border-violet-200 bg-violet-50/70",
-    badge: "border-violet-200 bg-white/80 text-violet-900",
+    name: "Mendalam (Trial)",
+    note: "Sedang intensif dipelajari",
+    technologies: ["Next-Auth", "Zod Validation", "Server Actions", "Docker Dasar"],
+    dot: "bg-[var(--periwinkle)]",
+    badge: "bg-[var(--periwinkle-soft)] text-[var(--periwinkle)] border-[var(--periwinkle)]/25",
   },
   {
-    name: "Assess",
-    note: "Teknologi untuk dieksplorasi",
-    technologies: ["Golang", "Kubernetes", "WebAssembly"],
-    dot: "bg-amber-600",
-    card: "border-amber-200 bg-amber-50/80",
-    badge: "border-amber-200 bg-white/80 text-amber-950",
+    name: "Eksplorasi (Assess)",
+    note: "Daftar belajar berikutnya",
+    technologies: ["AI SDK / Prompt Engineering", "Redis Caching", "Supabase", "Hono.js"],
+    dot: "bg-[var(--accent)]",
+    badge: "bg-[var(--accent-soft)] text-[var(--accent-hover)] border-[var(--accent)]/25",
   },
 ];
 
-export default function KeahlianPage() {
+export default async function KeahlianPage() {
+  const skillCategories = await getSkillCategories();
+
   return (
-    <div className="site-container py-12 sm:py-16">
-      <div className="mb-10 sm:mb-16">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
-          Keahlian & <span className="text-[var(--color-primary)] text-glow">Teknologi</span>
-        </h1>
-        <p className="text-base sm:text-lg text-slate-400 max-w-2xl">
-          Matriks teknologi yang saya gunakan secara profesional untuk membangun solusi skalabel dan performa tinggi.
+    <div className="site-container py-12 sm:py-16 lg:py-20">
+      {/* Header */}
+      <header className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-8 anim-hero-reveal">
+        <p className="text-sm font-mono text-[var(--periwinkle)] mb-3">
+          Keahlian Teknis
         </p>
-      </div>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--ink-primary)] mb-4">
+          Teknologi &amp; Perangkat
+        </h1>
+        <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-[65ch]">
+          Daftar teknologi dan perangkat yang saya gunakan saat membangun serta menguji antarmuka web.
+        </p>
+      </header>
 
-      <div className="grid lg:grid-cols-3 gap-5 sm:gap-6">
-        {skillCategories.map((category, idx) => (
-          <div key={idx} className="bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl p-6 sm:p-7 xl:p-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-[var(--color-foreground)] mb-6 border-b border-slate-800 pb-4">
-              {category.category_name}
-            </h2>
-
-            <div className="grid gap-y-6">
-              {category.skills.map((skill, sIdx) => (
-                <div key={sIdx} className="flex flex-col gap-2">
-                  <div className="flex justify-between items-center">
-                    <span className="font-medium text-slate-200 text-sm sm:text-base">{skill.skill_name}</span>
-                    <span className="text-xs font-mono text-[var(--color-primary)]">{skill.proficiency_percentage}%</span>
-                  </div>
-                  <div className="w-full h-2 sm:h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-[var(--color-secondary)] rounded-full glow-cyan"
-                      style={{
-                        width: `${skill.proficiency_percentage}%`,
-                        transition: "width 1.5s ease-in-out"
-                      }}
-                    />
-                  </div>
+      {/* Skill Categories Grid */}
+      <section className="py-12 sm:py-16 border-b border-[var(--border-hairline)]" aria-label="Daftar kategori keahlian">
+        <div className="grid lg:grid-cols-3 gap-6">
+          {skillCategories.map((category, idx) => (
+            <article
+              key={idx}
+              className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-[var(--border-hairline)]">
+                  <h2 className="text-lg sm:text-xl font-bold text-[var(--ink-primary)]">
+                    {category.category_name}
+                  </h2>
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--periwinkle-soft)] text-[var(--periwinkle)]">
+                    {category.skills.length} topik
+                  </span>
                 </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
 
-      {/* Workflow Tools & Tech Radar */}
-      <section className="mt-12 sm:mt-20" aria-labelledby="toolkit-heading">
-        <div className="mb-6 sm:mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-primary)]">
-              Perangkat & eksplorasi
-            </p>
-            <h2 id="toolkit-heading" className="text-2xl sm:text-3xl font-bold text-[var(--color-foreground)]">
-              Cara saya membangun proyek
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-500">
-              Alat kerja sehari-hari dan teknologi yang sedang saya gunakan, coba, atau pelajari.
-            </p>
-          </div>
-          <div className="flex gap-2 self-start sm:self-auto">
-            <span className="rounded-full border border-[var(--color-card-border)] bg-[var(--color-card-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--color-foreground)]">
-              {workflowTools.length} alat kerja
-            </span>
-            <span className="rounded-full border border-[var(--color-card-border)] bg-[var(--color-card-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--color-foreground)]">
-              {techRadar.length} tahap radar
-            </span>
-          </div>
-        </div>
-
-        <div className="grid items-stretch gap-5 sm:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <section className="relative overflow-hidden rounded-3xl border border-[var(--color-card-border)] bg-[var(--color-card-bg)] p-5 shadow-sm sm:p-7">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-14 h-40 w-40 rounded-full bg-[var(--color-primary-soft)]/75 blur-2xl" />
-            <div className="relative">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-lg font-bold text-[var(--color-foreground)] sm:text-xl">Alat kerja harian</h3>
-                  <p className="mt-1 text-sm text-slate-500">Toolkit untuk menjaga proses tetap teratur.</p>
-                </div>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-primary)]/20 bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
-                  <Wrench size={20} aria-hidden="true" />
-                </span>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {workflowTools.map((tool, index) => (
-                  <div
-                    key={tool}
-                    className={`flex min-h-14 items-center gap-3 rounded-xl border border-[var(--color-card-border)] bg-white/75 px-3 py-2.5 transition-colors hover:border-[var(--color-primary)]/50 ${index === workflowTools.length - 1 ? "sm:col-span-2" : ""}`}
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--color-accent-soft)] font-mono text-xs font-bold text-[var(--color-accent-foreground)]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-sm font-semibold text-[var(--color-foreground)]">{tool}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 flex items-center gap-2 border-t border-[var(--color-card-border)] pt-4 text-xs text-slate-500">
-                <span className="h-2 w-2 rounded-full bg-[var(--color-primary)]" aria-hidden="true" />
-                Alat pendukung proses pengembangan
-              </div>
-            </div>
-          </section>
-
-          <section className="relative overflow-hidden rounded-3xl border border-[var(--color-card-border)] bg-[var(--color-card-bg)] p-5 shadow-sm sm:p-7" aria-labelledby="tech-radar-heading">
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -right-12 h-44 w-44 rounded-full bg-[var(--color-secondary-soft)]/80 blur-2xl" />
-            <div className="relative">
-              <div className="mb-5 flex items-start justify-between gap-4">
-                <div>
-                  <h3 id="tech-radar-heading" className="text-lg font-bold text-[var(--color-foreground)] sm:text-xl">Radar teknologi</h3>
-                  <p className="mt-1 text-sm text-slate-500">Peta singkat teknologi berdasarkan tahap eksplorasi.</p>
-                </div>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-secondary)]/20 bg-[var(--color-secondary-soft)] text-[var(--color-secondary)]">
-                  <Radar size={20} aria-hidden="true" />
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                {techRadar.map((stage) => (
-                  <div key={stage.name} className={`rounded-2xl border p-4 ${stage.card}`}>
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className={`h-2.5 w-2.5 rounded-full ring-4 ring-white/70 ${stage.dot}`} aria-hidden="true" />
-                        <h4 className="text-sm font-bold text-[var(--color-foreground)]">{stage.name}</h4>
-                      </div>
-                      <span className="text-xs text-slate-500">{stage.note}</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {stage.technologies.map((technology) => (
-                        <span key={technology} className={`rounded-full border px-2.5 py-1 text-xs font-medium ${stage.badge}`}>
-                          {technology}
+                <div className="space-y-5">
+                  {category.skills.map((skill, sIdx) => (
+                    <div key={sIdx} className="space-y-2">
+                      <div className="flex justify-between items-baseline gap-2 text-sm">
+                        <span className="font-medium text-[var(--ink-primary)]">
+                          {skill.skill_name}
                         </span>
-                      ))}
+                        <span className="font-mono text-xs font-semibold text-[var(--accent-hover)] shrink-0">
+                          {skill.proficiency_percentage}%
+                        </span>
+                      </div>
+
+                      <div
+                        role="progressbar"
+                        aria-label={`Tingkat kemahiran ${skill.skill_name}`}
+                        aria-valuenow={skill.proficiency_percentage}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        className="w-full h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden"
+                      >
+                        <div
+                          className="h-full rounded-full bg-[var(--accent)]"
+                          style={{ width: `${skill.proficiency_percentage}%` }}
+                        />
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          </section>
+
+              <p className="mt-7 pt-4 border-t border-[var(--border-hairline)] text-xs text-[var(--ink-muted)]">
+                Dipakai di studi kasus proyek
+              </p>
+            </article>
+          ))}
         </div>
       </section>
 
+      {/* Workflow Tools & Tech Radar */}
+      <section className="pt-12 sm:pt-16" aria-labelledby="toolkit-heading">
+        <div className="mb-8">
+          <h2 id="toolkit-heading" className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
+            Alat kerja &amp; radar teknologi
+          </h2>
+          <p className="text-sm sm:text-base text-[var(--ink-muted)] mt-1.5">
+            Perangkat kerja harian dan teknologi yang sedang dipelajari.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-6 items-stretch">
+          {/* Workflow Tools */}
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div>
+                  <h3 className="text-lg font-bold text-[var(--ink-primary)]">
+                    Alat kerja harian
+                  </h3>
+                  <p className="text-sm text-[var(--ink-muted)] mt-1">
+                    Perangkat lunak penunjang penulisan dan pengujian kode.
+                  </p>
+                </div>
+                <div className="p-2.5 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-hover)]">
+                  <Wrench size={18} aria-hidden="true" />
+                </div>
+              </div>
+
+              <ul className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                {workflowTools.map((tool) => (
+                  <li key={tool.name} className="py-3.5 flex items-center justify-between gap-4">
+                    <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                      {tool.name}
+                    </span>
+                    <span className="text-xs text-[var(--ink-muted)] text-right">
+                      {tool.desc}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="mt-6 text-xs text-[var(--ink-muted)]">
+              Alat kerja harian yang rutin dipakai
+            </p>
+          </div>
+
+          {/* Tech Radar */}
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div>
+                  <h3 className="text-lg font-bold text-[var(--ink-primary)]">
+                    Radar teknologi
+                  </h3>
+                  <p className="text-sm text-[var(--ink-muted)] mt-1">
+                    Pengelompokan berdasarkan intensitas penggunaan dan eksplorasi.
+                  </p>
+                </div>
+                <div className="p-2.5 rounded-lg bg-[var(--periwinkle-soft)] text-[var(--periwinkle)]">
+                  <Radar size={18} aria-hidden="true" />
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {techRadar.map((stage) => (
+                  <div
+                    key={stage.name}
+                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className={`w-2 h-2 rounded-full ${stage.dot}`} aria-hidden="true" />
+                        <h4 className="text-sm font-bold text-[var(--ink-primary)]">
+                          {stage.name}
+                        </h4>
+                      </div>
+                      <span className="text-xs text-[var(--ink-muted)]">
+                        {stage.note}
+                      </span>
+                    </div>
+
+                    <ul className="flex flex-wrap gap-2">
+                      {stage.technologies.map((tech) => (
+                        <li
+                          key={tech}
+                          className={`rounded-md border px-2.5 py-1 text-xs font-mono font-medium ${stage.badge}`}
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-6 text-xs text-[var(--ink-muted)]">
+              Menyesuaikan kebutuhan proyek yang dikerjakan
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

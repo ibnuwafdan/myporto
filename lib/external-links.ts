@@ -24,7 +24,7 @@ export function getSafeHttpsUrl(value: string | null | undefined): string | null
 
 export function getSocialProfileUrl(
   value: string | undefined,
-  domain: "github.com" | "linkedin.com",
+  domain: "github.com" | "linkedin.com" | "wa.me" | "api.whatsapp.com",
 ): string | null {
   const safeUrl = getSafeHttpsUrl(value);
   if (!safeUrl) return null;

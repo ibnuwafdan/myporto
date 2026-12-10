@@ -1,20 +1,29 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Code, Briefcase, Send, Mail, Loader2, CheckCircle, AlertCircle } from "lucide-react";
+import { Code, Briefcase, Send, Mail, MessageCircle, Loader2, CheckCircle, AlertCircle, ChevronDown } from "lucide-react";
 import { getSocialProfileUrl } from "@/lib/external-links";
 
 const socialLinks = [
   {
     name: "LinkedIn",
-    href: getSocialProfileUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL, "linkedin.com"),
-    description: "Koneksi Profesional",
+    href: getSocialProfileUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL, "linkedin.com") ?? "https://www.linkedin.com",
+    description: "Koneksi & Profil Profesional",
     icon: Briefcase,
   },
   {
+    name: "WhatsApp",
+    href:
+      getSocialProfileUrl(process.env.NEXT_PUBLIC_WHATSAPP_URL, "wa.me") ??
+      getSocialProfileUrl(process.env.NEXT_PUBLIC_WHATSAPP_URL, "api.whatsapp.com") ??
+      "https://wa.me/",
+    description: "Chat Langsung via WhatsApp",
+    icon: MessageCircle,
+  },
+  {
     name: "GitHub",
-    href: getSocialProfileUrl(process.env.NEXT_PUBLIC_GITHUB_URL, "github.com"),
-    description: "Eksplorasi Kode",
+    href: getSocialProfileUrl(process.env.NEXT_PUBLIC_GITHUB_URL, "github.com") ?? "https://github.com",
+    description: "Repositori & Kode Sumber",
     icon: Code,
   },
 ];
@@ -45,246 +54,213 @@ export default function KontakPage() {
       }
     } catch {
       setStatus("error");
-      setErrorMsg("Gagal mengirim pesan. Periksa koneksi internet Anda.");
+      setErrorMsg("Gagal mengirim pesan. Periksa koneksi internet Anda lalu coba kembali.");
     }
   };
 
   return (
-    <div className="site-container py-12 sm:py-16">
-      <div className="text-center mb-10 sm:mb-16">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-          Mari <span className="text-[var(--color-primary)] text-glow">Berkolaborasi</span>
-        </h1>
-        <p className="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
-          Punya ide proyek, peluang kerja sama, atau sekadar ingin berdiskusi soal arsitektur sistem? Jangan ragu untuk menghubungi saya.
+    <div className="site-container py-12 sm:py-16 lg:py-20">
+      {/* Header */}
+      <header className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-8 mb-10 anim-hero-reveal">
+        <p className="text-sm font-mono text-[var(--periwinkle)] mb-3">
+          Kontak &amp; Kolaborasi
         </p>
-      </div>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--ink-primary)] mb-2">
+          Mari Terhubung
+        </h1>
+        <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-[58ch]">
+          Jika Anda membutuhkan website untuk usaha, mencari kandidat magang, atau ingin berdiskusi soal pengembangan web, silakan kirim pesan lewat formulir di bawah.
+        </p>
+      </header>
 
-      <div className="grid lg:grid-cols-5 gap-8 lg:gap-8 items-start">
+      <div className="grid lg:grid-cols-12 gap-8 items-start">
+        {/* Left Column */}
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          <section className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6">
+            <h2 className="text-lg font-bold text-[var(--ink-primary)] mb-4">
+              Saluran kontak
+            </h2>
 
-        {/* Left Side - Contact Info */}
-        <div className="lg:col-span-2 flex flex-col gap-6 sm:gap-8">
-          <div className="bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl p-6 sm:p-8">
-            <h3 className="text-xl font-bold text-[var(--color-foreground)] mb-6">Informasi Kontak</h3>
-
-            <div className="space-y-5">
-              <a href="mailto:ibnuwafdan087@gmail.com" className="flex items-center gap-4 text-slate-300 hover:text-[var(--color-primary)] transition-colors group">
-                <div className="p-3 rounded-xl bg-[var(--color-secondary-soft)] group-hover:bg-[var(--color-accent-soft)] transition-colors flex-shrink-0">
-                  <Mail size={20} className="text-[var(--color-secondary)] group-hover:text-[var(--color-primary)]" />
+            <div className="space-y-3">
+              <a
+                href="mailto:ibnuwafdan087@gmail.com"
+                className="flex items-center gap-3.5 p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--accent)] transition-colors"
+              >
+                <div className="p-2.5 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-hover)]">
+                  <Mail size={18} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs text-slate-500 font-medium">Email</p>
-                  <p className="font-medium text-sm sm:text-base break-all">ibnuwafdan087@gmail.com</p>
+                  <p className="text-xs text-[var(--ink-muted)]">Email utama</p>
+                  <p className="font-semibold text-sm text-[var(--ink-primary)] truncate">
+                    ibnuwafdan087@gmail.com
+                  </p>
                 </div>
               </a>
 
-              {socialLinks.map(({ name, href, description, icon: Icon }) =>
-                href ? (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 text-slate-300 hover:text-[var(--color-primary)] transition-colors group"
-                  >
-                    <div className="p-3 rounded-xl bg-[var(--color-secondary-soft)] group-hover:bg-[var(--color-accent-soft)] transition-colors flex-shrink-0">
-                      <Icon size={20} className="text-[var(--color-secondary)] group-hover:text-[var(--color-primary)]" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500 font-medium">{name}</p>
-                      <p className="font-medium text-sm sm:text-base">{description}</p>
-                    </div>
-                  </a>
-                ) : null,
-              )}
+              {socialLinks.map(({ name, href, description, icon: Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3.5 p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--accent)] transition-colors"
+                >
+                  <div className="p-2.5 rounded-lg bg-[var(--periwinkle-soft)] text-[var(--periwinkle)]">
+                    <Icon size={18} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-[var(--ink-muted)]">{name}</p>
+                    <p className="font-semibold text-sm text-[var(--ink-primary)]">
+                      {description}
+                    </p>
+                  </div>
+                </a>
+              ))}
             </div>
-          </div>
+          </section>
 
-          {/* Status Ketersediaan */}
-          <div className="bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl p-6 sm:p-8">
-            <h3 className="text-xl font-bold text-[var(--color-foreground)] mb-6">Status Ketersediaan</h3>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3 bg-[var(--color-secondary-soft)] p-4 rounded-xl border border-[var(--color-secondary)]/25">
-                <span className="w-3 h-3 rounded-full bg-[var(--color-secondary)] flex-shrink-0"></span>
-                <span className="text-sm font-medium text-slate-200">Terbuka untuk Proyek/Freelance</span>
-              </div>
-              <div className="flex items-center gap-3 bg-[var(--color-accent-soft)] p-4 rounded-xl border border-[var(--color-accent)]/30">
-                <span className="w-3 h-3 rounded-full bg-[var(--color-secondary)] flex-shrink-0"></span>
-                <span className="text-sm font-medium text-slate-200">Menerima Tawaran Magang</span>
-              </div>
-              <div className="flex items-center gap-3 bg-[var(--color-primary-soft)] p-4 rounded-xl border border-[var(--color-primary)]/20">
-                <span className="w-3 h-3 rounded-full bg-[var(--color-secondary)] flex-shrink-0"></span>
-                <span className="text-sm font-medium text-slate-200">Terbuka untuk Peran Full-time</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl p-6 sm:p-8">
-            <h3 className="text-xl font-bold text-[var(--color-foreground)]">Alur Kolaborasi</h3>
-            <p className="text-sm text-slate-400 mt-2 leading-relaxed">
-              Langkah awal yang jelas membantu kita menyamakan ekspektasi sejak awal.
+          <section className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 space-y-2">
+            <h2 className="text-base font-bold text-[var(--ink-primary)]">
+              Ketersediaan saat ini
+            </h2>
+            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+              Saya terbuka untuk proyek pembuatan website UMKM, kesempatan magang, maupun peran Junior Web Developer (remote atau on-site).
             </p>
-
-            <ol className="mt-6 space-y-5">
-              <li className="flex items-start gap-4">
-                <span className="w-9 h-9 rounded-full bg-[var(--color-secondary-soft)] text-[var(--color-secondary)] border border-[var(--color-secondary)]/20 flex flex-shrink-0 items-center justify-center text-xs font-bold">01</span>
-                <div>
-                  <h4 className="font-semibold text-[var(--color-foreground)]">Diskusi kebutuhan</h4>
-                  <p className="mt-1 text-sm text-slate-400 leading-relaxed">Kita bahas tujuan, tantangan, dan prioritas proyek.</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <span className="w-9 h-9 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-foreground)] border border-[var(--color-accent)]/30 flex flex-shrink-0 items-center justify-center text-xs font-bold">02</span>
-                <div>
-                  <h4 className="font-semibold text-[var(--color-foreground)]">Susun rencana</h4>
-                  <p className="mt-1 text-sm text-slate-400 leading-relaxed">Ruang lingkup dan tahapan kerja disepakati bersama.</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <span className="w-9 h-9 rounded-full bg-[var(--color-primary-soft)] text-[var(--color-primary)] border border-[var(--color-primary)]/20 flex flex-shrink-0 items-center justify-center text-xs font-bold">03</span>
-                <div>
-                  <h4 className="font-semibold text-[var(--color-foreground)]">Eksekusi bertahap</h4>
-                  <p className="mt-1 text-sm text-slate-400 leading-relaxed">Progres ditinjau berkala agar tetap sesuai arah.</p>
-                </div>
-              </li>
-            </ol>
-
-            <a href="#contact-form" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-sm">
-              Mulai diskusi <ArrowRight size={16} aria-hidden="true" />
-            </a>
-          </div>
+          </section>
         </div>
 
-        {/* Right Side - Form & FAQ */}
-        <div className="lg:col-span-3 flex flex-col gap-6 sm:gap-8">
-
-          <form id="contact-form" onSubmit={handleSubmit} className="bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
-              <h3 className="text-2xl font-bold text-[var(--color-foreground)]">Kirim Pesan</h3>
-              <p className="text-xs text-slate-500 italic">
-                * Pesan yang Anda kirimkan melalui formulir ini akan diteruskan secara otomatis ke kotak masuk email pribadi saya.
+        {/* Right Column: Contact Form & FAQ */}
+        <div className="lg:col-span-7 flex flex-col gap-6">
+          <form
+            id="contact-form"
+            onSubmit={handleSubmit}
+            className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-8 flex flex-col gap-5"
+          >
+            <div>
+              <h2 className="text-xl font-bold text-[var(--ink-primary)]">
+                Kirim pesan langsung
+              </h2>
+              <p className="text-sm text-[var(--ink-muted)] mt-1">
+                Pesan Anda akan langsung terkirim ke kotak masuk email saya.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-5">
-              <div className="flex flex-col gap-2">
-                <label htmlFor="name" className="text-sm font-medium text-slate-300">
-                  Nama Lengkap <span className="text-red-500">*</span>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="name" className="text-sm font-semibold text-[var(--ink-primary)]">
+                  Nama lengkap <span className="text-[var(--signal-error)]" aria-hidden="true">*</span>
                 </label>
                 <input
                   type="text"
                   id="name"
+                  name="name"
+                  autoComplete="name"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-[var(--color-surface)] border border-slate-700 rounded-lg px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all text-sm"
-                  placeholder="Muhammad Ibnu Wafdan"
+                  className="field-input w-full bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-lg px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:border-[var(--accent)] transition-colors"
+                  placeholder="Nama Anda"
                 />
               </div>
 
-              <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-sm font-medium text-slate-300">
-                  Alamat Email <span className="text-red-500">*</span>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="email" className="text-sm font-semibold text-[var(--ink-primary)]">
+                  Alamat email <span className="text-[var(--signal-error)]" aria-hidden="true">*</span>
                 </label>
                 <input
                   type="email"
                   id="email"
+                  name="email"
+                  autoComplete="email"
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-[var(--color-surface)] border border-slate-700 rounded-lg px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all text-sm"
-                  placeholder="john@example.com"
+                  className="field-input w-full bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-lg px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:border-[var(--accent)] transition-colors"
+                  placeholder="nama@email.com"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label htmlFor="message" className="text-sm font-medium text-slate-300">
-                Pesan Anda <span className="text-red-500">*</span>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="message" className="text-sm font-semibold text-[var(--ink-primary)]">
+                Pesan Anda <span className="text-[var(--signal-error)]" aria-hidden="true">*</span>
               </label>
               <textarea
                 id="message"
+                name="message"
                 required
                 rows={5}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full bg-[var(--color-surface)] border border-slate-700 rounded-lg px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all resize-none text-sm"
-                placeholder="Ceritakan tentang proyek atau ide Anda..."
+                className="field-input w-full bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-lg px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:border-[var(--accent)] transition-colors resize-y"
+                placeholder="Ceritakan tentang proyek, ide, atau pertanyaan yang ingin Anda sampaikan..."
               />
             </div>
 
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-[var(--color-primary)] text-[var(--color-primary-foreground)] font-bold text-base transition-all hover:glow-cyan disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)] font-semibold text-sm sm:text-base hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
             >
               {status === "loading" ? (
                 <>
-                  <Loader2 size={20} className="animate-spin" /> Mengirim...
+                  <Loader2 size={18} className="animate-spin" aria-hidden="true" />
+                  <span>Mengirim pesan...</span>
                 </>
               ) : (
                 <>
-                  Kirim Pesan <Send size={20} />
+                  <span>Kirim pesan</span>
+                  <Send size={17} aria-hidden="true" />
                 </>
               )}
             </button>
 
-            {status === "success" && (
-              <div className="flex items-center gap-3 p-4 bg-green-500/10 border border-green-500/20 text-green-400 rounded-lg text-sm">
-                <CheckCircle size={18} className="flex-shrink-0" />
-                Pesan Anda berhasil dikirim! Saya akan membalas secepat mungkin.
-              </div>
-            )}
-            {status === "error" && (
-              <div className="flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-lg text-sm">
-                <AlertCircle size={18} className="flex-shrink-0" />
-                {errorMsg}
-              </div>
-            )}
+            <div aria-live="polite" aria-atomic="true">
+              {status === "success" && (
+                <div className="flex items-center gap-3 p-4 bg-[var(--signal-success-soft)] border border-[var(--signal-success)]/25 text-[var(--signal-success)] rounded-xl text-sm font-medium">
+                  <CheckCircle size={18} className="shrink-0" aria-hidden="true" />
+                  <span>Pesan Anda berhasil dikirim. Saya akan segera merespons melalui email.</span>
+                </div>
+              )}
+              {status === "error" && (
+                <div
+                  role="alert"
+                  className="flex items-center gap-3 p-4 bg-[var(--signal-error-soft)] border border-[var(--signal-error)]/25 text-[var(--signal-error)] rounded-xl text-sm font-medium"
+                >
+                  <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
+            </div>
           </form>
 
-          {/* FAQ Accordion */}
-          <div className="bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl p-6 sm:p-8">
-            <h3 className="text-xl font-bold text-[var(--color-foreground)] mb-6">Frequently Asked Questions</h3>
+          {/* FAQ */}
+          <section className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-8">
+            <h2 className="text-lg font-bold text-[var(--ink-primary)] mb-4">
+              Pertanyaan umum
+            </h2>
             <div className="space-y-3">
-              <details className="group bg-[var(--color-surface)] rounded-lg border border-slate-800 open:border-[var(--color-primary)]/50 transition-colors">
-                <summary className="flex cursor-pointer items-center justify-between p-4 font-medium text-slate-200 text-sm sm:text-base">
-                  Berapa lama rata-rata waktu pengerjaan proyek?
-                  <span className="transition group-open:rotate-180 flex-shrink-0 ml-2">
-                    <svg fill="none" height="24" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
-                  </span>
+              <details className="group bg-[var(--bg-canvas)] rounded-xl border border-[var(--border-hairline)] open:border-[var(--accent)]/50 transition-colors">
+                <summary className="flex cursor-pointer items-center justify-between p-4 font-semibold text-[var(--ink-primary)] text-sm list-none">
+                  <span>Berapa lama pengerjaan website profil usaha atau katalog sederhana?</span>
+                  <ChevronDown size={18} aria-hidden="true" className="transition-transform group-open:rotate-180 shrink-0 ml-2 text-[var(--ink-muted)]" />
                 </summary>
-                <div className="p-4 pt-0 text-sm text-slate-400 leading-relaxed border-t border-slate-800/50 mt-2">
-                  Tergantung kompleksitas fitur. Untuk landing page standar (1-2 minggu), sedangkan sistem custom berskala besar seperti ERP/Dashboard bisa memakan waktu 1-3 bulan.
+                <div className="px-4 pb-4 text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                  Sekitar 1 sampai 2 minggu jika teks dan foto produk sudah siap. Kalau kontennya masih disusun bersama, waktunya menyesuaikan.
                 </div>
               </details>
 
-              <details className="group bg-[var(--color-surface)] rounded-lg border border-slate-800 open:border-[var(--color-primary)]/50 transition-colors">
-                <summary className="flex cursor-pointer items-center justify-between p-4 font-medium text-slate-200 text-sm sm:text-base">
-                  Apakah Anda menerima pekerjaan freelance saat ini?
-                  <span className="transition group-open:rotate-180 flex-shrink-0 ml-2">
-                    <svg fill="none" height="24" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
-                  </span>
+              <details className="group bg-[var(--bg-canvas)] rounded-xl border border-[var(--border-hairline)] open:border-[var(--accent)]/50 transition-colors">
+                <summary className="flex cursor-pointer items-center justify-between p-4 font-semibold text-[var(--ink-primary)] text-sm list-none">
+                  <span>Apakah menerima posisi magang atau Junior Developer?</span>
+                  <ChevronDown size={18} aria-hidden="true" className="transition-transform group-open:rotate-180 shrink-0 ml-2 text-[var(--ink-muted)]" />
                 </summary>
-                <div className="p-4 pt-0 text-sm text-slate-400 leading-relaxed border-t border-slate-800/50 mt-2">
-                  Ya! Sebagaimana tertera pada indikator status ketersediaan di samping, saya sedang menerima klien baru untuk proyek pengembangan web dan konsultasi arsitektur perangkat lunak.
-                </div>
-              </details>
-
-              <details className="group bg-[var(--color-surface)] rounded-lg border border-slate-800 open:border-[var(--color-primary)]/50 transition-colors">
-                <summary className="flex cursor-pointer items-center justify-between p-4 font-medium text-slate-200 text-sm sm:text-base">
-                  Tech stack apa yang paling Anda rekomendasikan?
-                  <span className="transition group-open:rotate-180 flex-shrink-0 ml-2">
-                    <svg fill="none" height="24" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
-                  </span>
-                </summary>
-                <div className="p-4 pt-0 text-sm text-slate-400 leading-relaxed border-t border-slate-800/50 mt-2">
-                  Untuk mayoritas sistem modern, saya merekomendasikan ekosistem Next.js (Frontend & API Routes) dipadukan dengan PostgreSQL (Database), Prisma (ORM), dan Tailwind CSS untuk styling yang cepat dan konsisten.
+                <div className="px-4 pb-4 text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                  Ya, saya terbuka untuk kesempatan magang maupun posisi Junior Web Developer, baik kerja jarak jauh maupun langsung di kantor.
                 </div>
               </details>
             </div>
-          </div>
-
+          </section>
         </div>
       </div>
     </div>

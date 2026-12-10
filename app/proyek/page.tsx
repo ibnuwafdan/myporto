@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Code, Loader2 } from "lucide-react";
+import { Code, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { sampleProjects } from "@/lib/sample-projects";
 
 interface Project {
   id: string;
@@ -13,138 +14,162 @@ interface Project {
   image_url: string | null;
 }
 
-const CATEGORIES = [
-  { label: "Semua", value: "All" },
-  { label: "Profil Usaha", value: "Profil Usaha" },
-  { label: "Katalog Produk", value: "Katalog Produk" },
-  { label: "Landing Page", value: "Landing Page" },
-  { label: "Portofolio", value: "Portofolio" },
-];
-
 export default function ProyekPage() {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
+  const [projects, setProjects] = useState<Project[]>(() => sampleProjects);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     const fetchProjects = async () => {
-      setIsLoading(true);
-      setHasError(false);
       try {
-        const res = await fetch(`/api/projects?category=${activeCategory}`);
-        if (!res.ok) throw new Error("Project request failed");
+        const res = await fetch("/api/projects?category=All", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!res.ok) return;
         const data = await res.json();
-        if (data.success) {
+        if (data.success && Array.isArray(data.data)) {
           setProjects(data.data);
-        } else {
-          throw new Error("Project response was unsuccessful");
         }
       } catch {
-        setHasError(true);
-      } finally {
-        setIsLoading(false);
+        // Fallback to local sampleProjects already displayed.
       }
     };
 
     fetchProjects();
-  }, [activeCategory]);
+    return () => controller.abort();
+  }, []);
+
+  const categories = [
+    { label: "Semua", value: "All" },
+    ...Array.from(new Set(projects.map((project) => project.category))).map((category) => ({
+      label: category,
+      value: category,
+    })),
+  ];
+
+  const filteredProjects = projects.filter(
+    (project) => activeCategory === "All" || project.category === activeCategory,
+  );
 
   return (
-    <div className="site-container py-12 sm:py-16">
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end mb-8 sm:mb-12 gap-6">
-        <div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-            Proyek <span className="text-[var(--color-primary)] text-glow">Unggulan</span>
+    <div className="site-container py-12 sm:py-16 lg:py-20">
+      {/* Header & Filter Bar */}
+      <header className="flex flex-col lg:flex-row lg:items-end lg:justify-between bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-8 mb-10 gap-6 anim-hero-reveal">
+        <div className="max-w-2xl">
+          <p className="text-sm font-mono text-[var(--periwinkle)] mb-3">
+            Studi Kasus &amp; Eksplorasi
+          </p>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--ink-primary)] mb-2">
+            Koleksi Proyek
           </h1>
-          <p className="text-slate-400 max-w-xl text-sm sm:text-base">
-            Contoh proyek latihan website sederhana untuk usaha lokal, katalog produk, dan portofolio pribadi.
+          <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-[58ch]">
+            Kumpulan studi kasus web untuk usaha lokal dan eksplorasi antarmuka.
           </p>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map(cat => (
-            <button
-              key={cat.value}
-              onClick={() => setActiveCategory(cat.value)}
-              aria-pressed={activeCategory === cat.value}
-              className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
-                activeCategory === cat.value
-                  ? "bg-[var(--color-primary)] text-[var(--color-primary-foreground)] shadow-sm"
-                  : "bg-[var(--color-card-bg)] text-slate-300 border border-[var(--color-card-border)] hover:border-[var(--color-primary)]"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+        {/* Category Filter Buttons */}
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter kategori proyek">
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat.value;
+            return (
+              <button
+                key={cat.value}
+                type="button"
+                onClick={() => setActiveCategory(cat.value)}
+                aria-pressed={isActive}
+                className={
+                  isActive
+                    ? "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--accent)] text-[var(--accent-foreground)] cursor-pointer transition-colors"
+                    : "px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] text-[var(--ink-secondary)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
+                }
+              >
+                {cat.label}
+              </button>
+            );
+          })}
         </div>
-      </div>
+      </header>
 
       {/* Projects Grid */}
-      {isLoading ? (
-        <div className="flex justify-center items-center min-h-[300px]">
-          <Loader2 className="w-8 h-8 text-[var(--color-primary)] animate-spin" />
-        </div>
-      ) : hasError ? (
-        <div role="alert" className="text-center text-slate-400 min-h-[300px] flex items-center justify-center">
-          Proyek belum dapat dimuat. Silakan coba lagi nanti.
-        </div>
-      ) : projects.length === 0 ? (
-        <div className="text-center text-slate-400 min-h-[300px] flex items-center justify-center">
-          Belum ada proyek dalam kategori ini.
+      {filteredProjects.length === 0 ? (
+        <div className="text-center min-h-[280px] flex flex-col items-center justify-center p-8 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl">
+          <p className="text-[var(--ink-primary)] font-semibold">Belum ada proyek dalam kategori ini.</p>
+          <button
+            type="button"
+            onClick={() => setActiveCategory("All")}
+            className="mt-3 text-sm text-[var(--accent-hover)] hover:underline font-semibold cursor-pointer"
+          >
+            Tampilkan semua kategori
+          </button>
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
-          {projects.map((project) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project) => (
             <Link
               key={project.id}
               href={`/proyek/${project.id}`}
               aria-label={`Lihat detail proyek ${project.title}`}
-              className="group flex flex-col bg-[var(--color-card-bg)] border border-[var(--color-card-border)] rounded-2xl overflow-hidden hover:-translate-y-2 hover:border-[var(--color-primary)] hover:glow-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] transition-all duration-300"
+              className="group flex flex-col bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl overflow-hidden hover:border-[var(--accent)] transition-colors"
             >
               {/* Thumbnail */}
-              <div className="relative h-40 sm:h-48 w-full overflow-hidden bg-[var(--color-surface)] flex items-center justify-center flex-shrink-0">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-subtle)] border-b border-[var(--border-hairline)] flex items-center justify-center">
                 {project.image_url ? (
-                  <>
-                    <div
-                      className="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100"
-                      style={{ backgroundImage: `url(${project.image_url})` }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-card-bg)] to-transparent" />
-                  </>
+                  <div
+                    className="absolute inset-0 bg-cover bg-center"
+                    style={{
+                      backgroundImage: `url(${
+                        project.image_url.startsWith("http") || project.image_url.startsWith("/")
+                          ? project.image_url
+                          : `/${project.image_url}`
+                      })`,
+                    }}
+                  />
                 ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#f1cfab] via-[#e7d9be] to-[#c8ddd1] text-[var(--color-secondary)]">
-                    <Code size={36} aria-hidden="true" />
-                    <span className="font-mono text-xs">Konsep proyek latihan</span>
+                  <div className="flex flex-col items-center justify-center gap-2 text-[var(--ink-muted)]">
+                    <Code size={32} aria-hidden="true" />
+                    <span className="font-mono text-xs">Konsep Proyek Latihan</span>
                   </div>
                 )}
 
-                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 px-2.5 py-1 bg-[var(--color-accent-soft)]/95 backdrop-blur border border-[var(--color-accent)]/50 rounded-full text-xs font-medium text-[var(--color-foreground)] z-10">
+                <span className="absolute top-3 left-3 px-2.5 py-1 bg-[var(--bg-canvas)]/90 border border-[var(--border-hairline)] rounded-md text-xs font-medium text-[var(--ink-primary)]">
                   {project.category}
                 </span>
-
               </div>
 
-              {/* Content */}
-              <div className="p-5 sm:p-6 flex flex-col flex-1">
-                <h3 className="text-base sm:text-xl font-bold text-[var(--color-foreground)] mb-2">{project.title}</h3>
-                <p className="text-slate-400 text-sm mb-4 line-clamp-2 flex-1">
-                  {project.short_description}
-                </p>
+              {/* Body */}
+              <div className="p-6 flex flex-col flex-1 justify-between">
+                <div>
+                  <h2 className="text-lg font-bold text-[var(--ink-primary)] mb-2 group-hover:text-[var(--accent-hover)] transition-colors">
+                    {project.title}
+                  </h2>
+                  <p className="text-[var(--ink-secondary)] text-sm mb-5 line-clamp-2 leading-relaxed">
+                    {project.short_description}
+                  </p>
+                </div>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                  {project.tech_stack.slice(0, 4).map(tech => (
-                    <span key={tech} className="px-2 py-1 bg-[var(--color-secondary-soft)] border border-[var(--color-secondary)]/15 rounded text-xs font-mono text-[var(--color-secondary)]">
-                      {tech}
-                    </span>
-                  ))}
-                  {project.tech_stack.length > 4 && (
-                    <span className="px-2 py-1 bg-[var(--color-surface)] border border-slate-800 rounded text-xs font-mono text-slate-500">
-                      +{project.tech_stack.length - 4}
-                    </span>
-                  )}
+                <div>
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {project.tech_stack.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 bg-[var(--bg-subtle)] rounded-md text-xs font-mono text-[var(--ink-secondary)]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.tech_stack.length > 4 && (
+                      <span className="px-2 py-0.5 bg-[var(--bg-subtle)] rounded-md text-xs font-mono text-[var(--ink-muted)]">
+                        +{project.tech_stack.length - 4}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-hover)] pt-3 border-t border-[var(--border-hairline)]">
+                    <span>Lihat detail proyek</span>
+                    <ArrowRight size={14} aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform" />
+                  </div>
                 </div>
               </div>
             </Link>

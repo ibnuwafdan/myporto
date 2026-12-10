@@ -1,0 +1,135 @@
+[
+  {
+    "id": "website-bengkel-motor",
+    "title": "Website Bengkel Motor",
+    "category": "Profil Usaha",
+    "short_description": "Halaman profil bengkel berisi daftar servis harian, jam operasional, peta lokasi, dan tombol langsung ke WhatsApp.",
+    "full_description": "Pelanggan bengkel biasanya cuma butuh tiga hal: tahu bengkel masih buka atau tidak, jenis servis yang tersedia, dan cara menghubungi montir tanpa harus menelepon. Halaman ini merangkum informasi tersebut dalam satu tampilan ringkas yang nyaman dibuka dari ponsel.",
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "github_url": null,
+    "live_demo_url": "https://bookstore-id.vercel.app/",
+    "image_url": "/bookstore.png"
+  },
+  {
+    "id": "website-toko-bangunan",
+    "title": "Website Toko Bangunan",
+    "category": "Katalog Produk",
+    "short_description": "Katalog bahan bangunan dengan pengelompokan kategori cat, perkakas, serta alur tanya stok untuk pembeli.",
+    "full_description": "Stok material konstruksi sering berubah setiap hari, jadi katalog ini tidak memaksakan keranjang belanja online. Pengunjung cukup menelusuri kategori seperti cat atau perkakas lalu menghubungi toko untuk memastikan ketersediaan barang.",
+    "tech_stack": [
+      "React",
+      "JavaScript",
+      "CSS"
+    ],
+    "github_url": null,
+    "live_demo_url": "https://dantzystore.vercel.app/",
+    "image_url": "/dantzystore.png"
+  },
+  {
+    "id": "website-toko-mebel",
+    "title": "Website Toko Mebel",
+    "category": "Katalog Produk",
+    "short_description": "Etalase produk mebel kayu yang menampilkan detail ukuran, jenis bahan, dan kontak pemesanan langsung.",
+    "full_description": "Pembeli mebel perlu melihat ukuran fisik dan jenis kayu sebelum datang ke toko. Kartu produk di halaman ini menonjolkan foto, dimensi, serta bahan utama secara jelas agar calon pembeli bisa berdiskusi langsung dengan penjual.",
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "github_url": null,
+    "live_demo_url": "https://meubelhidayah.vercel.app/",
+    "image_url": "/image.png"
+  },
+  {
+    "id": "website-laundry-kiloan",
+    "title": "Website Laundry Kiloan",
+    "category": "Profil Usaha",
+    "short_description": "Informasi paket cuci kiloan dan satuan, estimasi selesai, serta jadwal antar-jemput area sekitar.",
+    "full_description": "Dibuat untuk usaha laundry rumahan yang ingin merapikan daftar tarif agar tidak perlu mengirim gambar brosur berulang kali di chat. Tata letaknya ringan dan cepat dimuat di koneksi seluler.",
+    "tech_stack": [
+      "Next.js",
+      "Tailwind CSS"
+    ],
+    "github_url": null,
+    "live_demo_url": null,
+    "image_url": "https://images.unsplash.com/photo-1790876687829-7b27e0576036?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "website-kedai-kopi",
+    "title": "Website Kedai Kopi",
+    "category": "Landing Page",
+    "short_description": "Landing page kedai kopi yang memuat menu andalan, jam buka, dan petunjuk arah lokasi.",
+    "full_description": "Mengutamakan foto menu dan informasi lokasi yang gampang ditemukan pengunjung baru. Bagian menu dipisahkan antara kopi, non-kopi, dan camilan tanpa animasi yang memberatkan.",
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "github_url": null,
+    "live_demo_url": null,
+    "image_url": "https://images.unsplash.com/photo-1646624778964-f05f3d161944?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "website-toko-kue",
+    "title": "Website Toko Kue",
+    "category": "Katalog Produk",
+    "short_description": "Daftar menu kue rumahan berdasarkan kategori rasa, keterangan pre-order, dan kontak pemesanan.",
+    "full_description": "Karena sebagian besar kue dibuat berdasarkan pesanan, halaman ini menempatkan keterangan waktu pre-order tepat di samping daftar menu. Pengunjung bisa memfilter jenis kue dengan cepat dari layar HP.",
+    "tech_stack": [
+      "React",
+      "Tailwind CSS"
+    ],
+    "github_url": null,
+    "live_demo_url": null,
+    "image_url": "https://images.unsplash.com/photo-1773507353123-bb6a6f87888c?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "website-barbershop",
+    "title": "Website Barbershop",
+    "category": "Profil Usaha",
+    "short_description": "Profil barbershop lengkap dengan daftar layanan cukur, kisaran tarif, jadwal kapster, dan kontak reservasi.",
+    "full_description": "Menampilkan daftar layanan dan tarif secara terbuka supaya pelanggan tahu estimasi biaya sebelum datang. Dilengkapi jam operasional dan tombol reservasi yang langsung terhubung ke chat.",
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "github_url": null,
+    "live_demo_url": "https://www.figma.com/design/emJtHwIS8Lobu9QYiwlleh/Untitled--Copy-?node-id=0-1&p=f",
+    "image_url": "/projects/prototype.png"
+  },
+  {
+    "id": "website-toko-tanaman-hias",
+    "title": "Website Toko Tanaman Hias",
+    "category": "Katalog Produk",
+    "short_description": "Katalog tanaman hias dan pot beserta catatan singkat kebutuhan cahaya serta cara penyiramannya.",
+    "full_description": "Pembeli tanaman pemula sering bingung memilih tanaman untuk dalam ruangan. Katalog ini menambahkan catatan kebutuhan cahaya dan frekuensi siram di tiap kartu produk.",
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "github_url": null,
+    "live_demo_url": null,
+    "image_url": "https://images.unsplash.com/photo-1697999549809-186e779554d8?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "website-portofolio-pribadi",
+    "title": "Website Portofolio Pribadi",
+    "category": "Portofolio",
+    "short_description": "Konsep portofolio pribadi satu halaman yang merangkum profil, keahlian teknis, studi kasus, dan formulir kontak.",
+    "full_description": "Dibangun dengan Next.js App Router dan Tailwind CSS untuk menyajikan profil kerja secara langsung tanpa teks pemasaran yang bertele-tele.",
+    "tech_stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "github_url": null,
+    "live_demo_url": null,
+    "image_url": "https://images.unsplash.com/photo-1778146476147-5f8d4bd03c79?auto=format&fit=crop&w=1200&q=80"
+  }
+]

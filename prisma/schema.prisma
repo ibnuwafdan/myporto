@@ -12,19 +12,19 @@ model Project {
   title             String   @db.VarChar(255)
   category          String   @db.VarChar(100)
   short_description String   @db.VarChar(500)
-  full_description  String   @db.Text
+  full_description  String
   tech_stack        String[]
   github_url        String?
   live_demo_url     String?
   image_url         String?
   created_at        DateTime @default(now())
-  
+
   @@index([category])
 }
 
 model SkillCategory {
-  id            String   @id @default(uuid())
-  category_name String   @unique @db.VarChar(100)
+  id            String  @id @default(uuid())
+  category_name String  @unique @db.VarChar(100)
   skills        Skill[]
 }
 
@@ -42,7 +42,7 @@ model ContactMessage {
   id              String   @id @default(uuid())
   sender_name     String   @db.VarChar(255)
   sender_email    String   @db.VarChar(255)
-  message_content String   @db.Text
+  message_content String
   is_read         Boolean  @default(false)
   created_at      DateTime @default(now())
 }
