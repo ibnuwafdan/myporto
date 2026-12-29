@@ -7,7 +7,11 @@ const nextConfig: NextConfig = {
   images: {
     // Allow Next.js to optimise Unsplash images used as project thumbnails.
     remotePatterns: [
-      new URL("https://images.unsplash.com/**"),
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
     ],
 
     // Serve AVIF first (smaller), WebP as fallback — both better than JPEG/PNG.

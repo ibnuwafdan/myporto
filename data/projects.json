@@ -1,135 +1,107 @@
 [
   {
-    "id": "website-bengkel-motor",
-    "title": "Website Bengkel Motor",
-    "category": "Profil Usaha",
-    "short_description": "Halaman profil bengkel berisi daftar servis harian, jam operasional, peta lokasi, dan tombol langsung ke WhatsApp.",
-    "full_description": "Pelanggan bengkel biasanya cuma butuh tiga hal: tahu bengkel masih buka atau tidak, jenis servis yang tersedia, dan cara menghubungi montir tanpa harus menelepon. Halaman ini merangkum informasi tersebut dalam satu tampilan ringkas yang nyaman dibuka dari ponsel.",
-    "tech_stack": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
+    "id": "smart-plant-care",
+    "title": "Smart Plant Care — Sistem Monitoring & Perawatan Tanaman IoT",
+    "title_en": "Smart Plant Care — IoT Plant Monitoring & Care System",
+    "category": "IoT Dashboard",
+    "category_en": "IoT Dashboard",
+    "short_description": "Prototype dashboard IoT untuk memantau kelembapan tanah, suhu, dan kelembapan udara tanaman lengkap dengan kontrol pompa air dan kipas otomatis.",
+    "short_description_en": "IoT dashboard prototype for monitoring soil moisture, air temperature, and humidity with automated water pump and fan control.",
+    "full_description": "Smart Plant Care adalah prototype sistem monitoring dan perawatan tanaman berbasis IoT (ESP32 / Arduino Uno R3, sensor Soil Moisture kapasitif, DHT11, relay 2-channel, LCD I2C, dan Bluetooth HC-05). Dashboard ini menyediakan pemantauan real-time dalam mode simulasi untuk kelembapan tanah, suhu udara, dan kelembapan udara lengkap dengan grafik riwayat sensor (1 Jam, 6 Jam, 24 Jam), mode operasi Otomatis & Manual untuk pompa air dan kipas sirkulasi, halaman riwayat aktivitas dengan ekspor CSV, serta pengaturan ambang batas histeresis.",
+    "full_description_en": "Smart Plant Care is an IoT-based plant monitoring and automated care prototype (ESP32 / Arduino Uno R3, capacitive soil moisture sensor, DHT11, 2-channel relay, LCD I2C, and Bluetooth HC-05). The dashboard provides simulated real-time monitoring of soil moisture, air temperature, and air humidity alongside interactive sensor history charts (1H, 6H, 24H), Automatic and Manual actuator controls for the water pump and circulation fan, filterable activity history with CSV export, and configurable hysteresis thresholds.",
+    "tech_stack": ["React", "Vite", "Tailwind CSS", "IoT / ESP32"],
     "github_url": null,
-    "live_demo_url": "https://bookstore-id.vercel.app/",
-    "image_url": "/bookstore.png"
+    "live_demo_url": "https://smart-plant-care-sigma.vercel.app/",
+    "image_url": "/projects/smart-plant-care.jpg"
   },
   {
-    "id": "website-toko-bangunan",
-    "title": "Website Toko Bangunan",
-    "category": "Katalog Produk",
-    "short_description": "Katalog bahan bangunan dengan pengelompokan kategori cat, perkakas, serta alur tanya stok untuk pembeli.",
-    "full_description": "Stok material konstruksi sering berubah setiap hari, jadi katalog ini tidak memaksakan keranjang belanja online. Pengunjung cukup menelusuri kategori seperti cat atau perkakas lalu menghubungi toko untuk memastikan ketersediaan barang.",
-    "tech_stack": [
-      "React",
-      "JavaScript",
-      "CSS"
-    ],
+    "id": "figma-zakat-uiux",
+    "title": "UI/UX Aplikasi Zakat, Infak & Sedekah",
+    "title_en": "Zakat, Infaq & Charity Mobile App UI/UX",
+    "category": "UI/UX Design",
+    "category_en": "UI/UX Design",
+    "short_description": "Perancangan antarmuka aplikasi mobile Zakat, Infak, Sedekah, dan Kurban di Figma mulai dari alur masuk, pemilihan jenis zakat, niat, hingga konfirmasi pembayaran.",
+    "short_description_en": "Mobile app UI/UX design in Figma for Zakat, Infaq, Charity, and Qurban covering onboarding, zakat selection, prayer intention, and payment confirmation flows.",
+    "full_description": "Desain UI/UX mobile bertema hijau Islami yang dirancang menggunakan Figma untuk memudahkan pengguna menunaikan Zakat (Zakat Maal, Fitrah, Emas/Perak, Pertambangan, Pertanian), Infak/Sedekah, dan Kurban. Mencakup halaman awal masuk/daftar, beranda layanan, pemilihan nominal cepat, pop-up bacaan niat zakat Arab beserta artinya, pilihan metode pembayaran Virtual Account & QRIS, halaman konfirmasi pembayaran berhasil, riwayat transaksi, dan pengaturan profil akun.",
+    "full_description_en": "An Islamic green-themed mobile UI/UX design created in Figma to help users seamlessly fulfill Zakat (Maal, Fitrah, Gold/Silver, Mining, Agriculture), Infaq/Charity, and Qurban. It covers onboarding (Sign In/Register), main service home screen, quick amount presets, Arabic zakat intention modals with translations, Virtual Account & QRIS payment selection, payment confirmation receipts, transaction history, and account profile settings.",
+    "tech_stack": ["Figma", "UI/UX Design", "Mobile App", "Prototyping"],
     "github_url": null,
+    "live_demo_url": "https://www.figma.com/design/emJtHwIS8Lobu9QYiwlleh/Untitled--Copy-?node-id=0-1&p=f&t=B8CK4FYrvfgtfER1-0",
+    "image_url": "/projects/figma-zakat-uiux.jpg"
+  },
+  {
+    "id": "nutritumbuh",
+    "title": "NutriTumbuh — Monitoring Gizi Anak",
+    "title_en": "NutriTumbuh — Child Nutrition Monitoring",
+    "category": "Web App",
+    "category_en": "Web App",
+    "short_description": "Aplikasi web pendamping posyandu untuk memantau pertumbuhan balita, status Z-score, asupan gizi harian, dan rekomendasi menu lokal.",
+    "short_description_en": "Posyandu companion web app for tracking toddler growth, Z-score status, daily nutrition intake, and local healthy menu recommendations.",
+    "full_description": "NutriTumbuh membantu orang tua, kader posyandu, dan tenaga kesehatan memantau pertumbuhan balita sesuai standar WHO & Kemenkes. Di dalamnya tersedia ringkasan pemantauan status pertumbuhan (BB/U, TB/U, BB/TB), catatan konsumsi harian berbasis % AKG, rekomendasi menu bergizi berbahan lokal, serta riwayat logbook kader wilayah.",
+    "full_description_en": "NutriTumbuh helps parents, community health workers, and medical staff monitor toddler growth according to WHO and Ministry of Health standards. Features include growth status summaries (weight/age, height/age, weight/height), daily nutrition tracking based on % AKG, nutritious local menu recommendations, and regional health worker logbooks.",
+    "tech_stack": ["PHP", "MySQL", "Tailwind CSS", "JavaScript"],
+    "github_url": "https://github.com/ibnuwafdan/Nutritumbuh",
+    "live_demo_url": "https://nutritumbuh.vercel.app/",
+    "image_url": "/projects/nutritumbuh.jpg"
+  },
+  {
+    "id": "al-muslim",
+    "title": "Al-Muslim — Pendamping Ibadah Harian",
+    "title_en": "Al-Muslim — Daily Worship Companion",
+    "category": "Web App",
+    "category_en": "Web App",
+    "short_description": "Aplikasi pendamping ibadah harian dengan hitung mundur waktu sholat, pengingat adzan, Al-Qur'an 30 juz, kompas kiblat, dan kalkulator zakat.",
+    "short_description_en": "Daily Islamic worship companion featuring prayer countdowns, adhan reminders, full 30-juz Quran, qibla compass, and zakat calculator.",
+    "full_description": "Al-Muslim menyajikan jadwal sholat harian otomatis berdasarkan lokasi pengguna lengkap dengan hitung mundur waktu sholat berikutnya dan fitur pengingat adzan. Dilengkapi Al-Qur'an 30 juz beserta terjemahan Kemenag, tafsir, dan murottal, kumpulan doa harian & tasbih digital, kompas kiblat berbasis GPS, serta kalkulator zakat sesuai nisab.",
+    "full_description_en": "Al-Muslim provides automatic daily prayer schedules based on the user's location with next-prayer countdowns and adhan reminders. It includes the full 30-juz Quran with Kemenag translation, tafsir, and audio recitation, daily prayers and digital tasbih, GPS-based qibla compass, and a nisab-based zakat calculator.",
+    "tech_stack": ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+    "github_url": "https://github.com/ibnuwafdan/Al-Muslim",
+    "live_demo_url": "https://al-muslim-miw.vercel.app/",
+    "image_url": "/projects/al-muslim.jpg"
+  },
+  {
+    "id": "dantzystore",
+    "title": "Dantzy Store — Top Up Game Cepat & Otomatis",
+    "title_en": "Dantzy Store — Fast Game Top-Up Platform",
+    "category": "E-Commerce",
+    "category_en": "E-Commerce",
+    "short_description": "Platform top up game dan voucher digital dengan katalog produk terstruktur, pemilihan nominal cepat, dan antarmuka responsif.",
+    "short_description_en": "Digital game top-up and voucher platform with structured product catalogs, quick denomination selection, and a responsive interface.",
+    "full_description": "Dantzy Store dirancang untuk memudahkan gamer melakukan top up berbagai judul game populer dengan cepat. Pengunjung dapat memilih kategori game, menelusuri katalog nominal produk, dan melakukan pemesanan melalui alur transaksi yang ringkas di perangkat desktop maupun seluler.",
+    "full_description_en": "Dantzy Store is designed to help gamers top up popular game titles quickly. Visitors can browse game categories, choose product denominations, and complete orders through a streamlined checkout flow on both desktop and mobile devices.",
+    "tech_stack": ["Laravel", "Blade", "PHP", "Tailwind CSS"],
+    "github_url": "https://github.com/ibnuwafdan/Dantzystore",
     "live_demo_url": "https://dantzystore.vercel.app/",
     "image_url": "/dantzystore.png"
   },
   {
-    "id": "website-toko-mebel",
-    "title": "Website Toko Mebel",
+    "id": "meubelhidayah",
+    "title": "Meubel Hidayah — Katalog Mebel Kayu",
+    "title_en": "Meubel Hidayah — Wooden Furniture Catalog",
     "category": "Katalog Produk",
-    "short_description": "Etalase produk mebel kayu yang menampilkan detail ukuran, jenis bahan, dan kontak pemesanan langsung.",
-    "full_description": "Pembeli mebel perlu melihat ukuran fisik dan jenis kayu sebelum datang ke toko. Kartu produk di halaman ini menonjolkan foto, dimensi, serta bahan utama secara jelas agar calon pembeli bisa berdiskusi langsung dengan penjual.",
-    "tech_stack": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "github_url": null,
+    "category_en": "Product Catalog",
+    "short_description": "Website etalase mebel lokal yang menampilkan koleksi furnitur kayu, spesifikasi dimensi dan bahan, serta kontak pemesanan.",
+    "short_description_en": "Local furniture showcase website displaying wooden furniture collections, dimensions, material specifications, and direct ordering contacts.",
+    "full_description": "Meubel Hidayah menyajikan katalog furnitur kayu agar calon pembeli dapat melihat foto produk, ukuran fisik, pilihan bahan, serta estimasi harga sebelum datang ke toko. Halaman dilengkapi navigasi beranda, katalog, tentang kami, dan kontak pemesanan langsung.",
+    "full_description_en": "Meubel Hidayah presents a wooden furniture catalog so prospective buyers can explore product photos, physical dimensions, material options, and estimated pricing before visiting the store. Includes home, catalog, about us, and direct ordering contact sections.",
+    "tech_stack": ["Laravel", "Blade", "PHP", "Tailwind CSS"],
+    "github_url": "https://github.com/ibnuwafdan/Meubelhidayah",
     "live_demo_url": "https://meubelhidayah.vercel.app/",
     "image_url": "/image.png"
   },
   {
-    "id": "website-laundry-kiloan",
-    "title": "Website Laundry Kiloan",
-    "category": "Profil Usaha",
-    "short_description": "Informasi paket cuci kiloan dan satuan, estimasi selesai, serta jadwal antar-jemput area sekitar.",
-    "full_description": "Dibuat untuk usaha laundry rumahan yang ingin merapikan daftar tarif agar tidak perlu mengirim gambar brosur berulang kali di chat. Tata letaknya ringan dan cepat dimuat di koneksi seluler.",
-    "tech_stack": [
-      "Next.js",
-      "Tailwind CSS"
-    ],
-    "github_url": null,
-    "live_demo_url": null,
-    "image_url": "https://images.unsplash.com/photo-1790876687829-7b27e0576036?auto=format&fit=crop&w=1200&q=80"
-  },
-  {
-    "id": "website-kedai-kopi",
-    "title": "Website Kedai Kopi",
-    "category": "Landing Page",
-    "short_description": "Landing page kedai kopi yang memuat menu andalan, jam buka, dan petunjuk arah lokasi.",
-    "full_description": "Mengutamakan foto menu dan informasi lokasi yang gampang ditemukan pengunjung baru. Bagian menu dipisahkan antara kopi, non-kopi, dan camilan tanpa animasi yang memberatkan.",
-    "tech_stack": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "github_url": null,
-    "live_demo_url": null,
-    "image_url": "https://images.unsplash.com/photo-1646624778964-f05f3d161944?auto=format&fit=crop&w=1200&q=80"
-  },
-  {
-    "id": "website-toko-kue",
-    "title": "Website Toko Kue",
+    "id": "bookstore",
+    "title": "Bookstore — Katalog & Etalase Toko Buku",
+    "title_en": "Bookstore — Online Book Catalog",
     "category": "Katalog Produk",
-    "short_description": "Daftar menu kue rumahan berdasarkan kategori rasa, keterangan pre-order, dan kontak pemesanan.",
-    "full_description": "Karena sebagian besar kue dibuat berdasarkan pesanan, halaman ini menempatkan keterangan waktu pre-order tepat di samping daftar menu. Pengunjung bisa memfilter jenis kue dengan cepat dari layar HP.",
-    "tech_stack": [
-      "React",
-      "Tailwind CSS"
-    ],
-    "github_url": null,
-    "live_demo_url": null,
-    "image_url": "https://images.unsplash.com/photo-1773507353123-bb6a6f87888c?auto=format&fit=crop&w=1200&q=80"
-  },
-  {
-    "id": "website-barbershop",
-    "title": "Website Barbershop",
-    "category": "Profil Usaha",
-    "short_description": "Profil barbershop lengkap dengan daftar layanan cukur, kisaran tarif, jadwal kapster, dan kontak reservasi.",
-    "full_description": "Menampilkan daftar layanan dan tarif secara terbuka supaya pelanggan tahu estimasi biaya sebelum datang. Dilengkapi jam operasional dan tombol reservasi yang langsung terhubung ke chat.",
-    "tech_stack": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "github_url": null,
-    "live_demo_url": "https://www.figma.com/design/emJtHwIS8Lobu9QYiwlleh/Untitled--Copy-?node-id=0-1&p=f",
-    "image_url": "/projects/prototype.png"
-  },
-  {
-    "id": "website-toko-tanaman-hias",
-    "title": "Website Toko Tanaman Hias",
-    "category": "Katalog Produk",
-    "short_description": "Katalog tanaman hias dan pot beserta catatan singkat kebutuhan cahaya serta cara penyiramannya.",
-    "full_description": "Pembeli tanaman pemula sering bingung memilih tanaman untuk dalam ruangan. Katalog ini menambahkan catatan kebutuhan cahaya dan frekuensi siram di tiap kartu produk.",
-    "tech_stack": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "github_url": null,
-    "live_demo_url": null,
-    "image_url": "https://images.unsplash.com/photo-1697999549809-186e779554d8?auto=format&fit=crop&w=1200&q=80"
-  },
-  {
-    "id": "website-portofolio-pribadi",
-    "title": "Website Portofolio Pribadi",
-    "category": "Portofolio",
-    "short_description": "Konsep portofolio pribadi satu halaman yang merangkum profil, keahlian teknis, studi kasus, dan formulir kontak.",
-    "full_description": "Dibangun dengan Next.js App Router dan Tailwind CSS untuk menyajikan profil kerja secara langsung tanpa teks pemasaran yang bertele-tele.",
-    "tech_stack": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS"
-    ],
-    "github_url": null,
-    "live_demo_url": null,
-    "image_url": "https://images.unsplash.com/photo-1778146476147-5f8d4bd03c79?auto=format&fit=crop&w=1200&q=80"
+    "category_en": "Product Catalog",
+    "short_description": "Website toko buku online dengan fitur pencarian judul atau penulis, filter kategori bacaan, dan tampilan detail koleksi buku.",
+    "short_description_en": "Online bookstore website featuring title or author search, reading category filters, and detailed book collection views.",
+    "full_description": "Bookstore memudahkan pembaca menemukan koleksi buku pilihan berdasarkan kategori seperti Fiksi, Sains, Sejarah, hingga Biografi. Dilengkapi kolom pencarian cepat berdasarkan judul maupun nama penulis serta tampilan kartu buku yang bersih dan mudah dijelajahi.",
+    "full_description_en": "Bookstore makes it easy for readers to discover curated books across categories such as Fiction, Science, History, and Biography. Includes quick search by title or author and a clean, browsable card layout.",
+    "tech_stack": ["PHP", "CSS", "JavaScript", "MySQL"],
+    "github_url": "https://github.com/ibnuwafdan/Bookstore",
+    "live_demo_url": "https://bookstore-id.vercel.app/",
+    "image_url": "/bookstore.png"
   }
 ]

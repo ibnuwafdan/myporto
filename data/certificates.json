@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cert-aws-cloud-essentials-badge",
+    "title": "AWS Knowledge: Cloud Essentials - Training Badge",
+    "title_en": "AWS Knowledge: Cloud Essentials - Training Badge",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuer_en": "Amazon Web Services Training and Certification",
+    "year": "15 Juli 2026",
+    "year_en": "July 15, 2026",
+    "description": "Lencana pelatihan resmi yang membuktikan pemahaman konsep dasar AWS Cloud, mencakup layanan Compute, Storage, Networking, Database, keamanan, arsitektur, harga, dan dukungan cloud setelah lulus Cloud Essentials Knowledge Badge Assessment.",
+    "description_en": "Official training badge demonstrating foundational knowledge of AWS Cloud concepts, focusing on Compute, Storage, Networking, and Database services, security, architecture, pricing, and support after passing the Cloud Essentials Knowledge Badge Assessment.",
+    "image_url": "/certificates/aws-cloud-essentials-badge.png"
+  },
+  {
+    "id": "cert-aws-cloud-practitioner-essentials",
+    "title": "AWS Cloud Practitioner Essentials",
+    "title_en": "AWS Cloud Practitioner Essentials",
+    "issuer": "AWS Training & Certification",
+    "issuer_en": "AWS Training & Certification",
+    "year": "15 Juli 2026",
+    "year_en": "July 15, 2026",
+    "description": "Sertifikat penyelesaian pelatihan AWS Cloud Practitioner Essentials yang diberikan kepada Muhammad Ibnu Wafdan oleh Amazon Web Services Training & Certification atas penguasaan fondasi layanan dan konsep cloud AWS.",
+    "description_en": "Completion certificate for AWS Cloud Practitioner Essentials awarded to Muhammad Ibnu Wafdan by Amazon Web Services Training & Certification for mastering foundational AWS cloud services and concepts.",
+    "image_url": "/certificates/aws-cloud-practitioner-essentials.jpg"
+  },
+  {
+    "id": "cert-unesa-international-webinar-2025",
+    "title": "Webinar Internasional: Human Centered Innovation Design & AI",
+    "title_en": "International Webinar: Human Centered Innovation Design & AI",
+    "issuer": "Fakultas Teknik · Universitas Negeri Surabaya",
+    "issuer_en": "Faculty of Engineering · Surabaya State University",
+    "year": "Nov 2025",
+    "year_en": "Nov 2025",
+    "description": "Sertifikat peserta (No. 162722/UN38.5/KM.10.04/2025) pada International Webinar 'Exploring Current Trends in Human Centered Innovation Design' (19 Nov 2025) dan 'AI Empowering Human-Centered Innovation' (20 Nov 2025) oleh Program Studi Sistem Informasi, Fakultas Teknik UNESA.",
+    "description_en": "Participant certificate (No. 162722/UN38.5/KM.10.04/2025) for the International Webinar 'Exploring Current Trends in Human Centered Innovation Design' (Nov 19, 2025) and 'AI Empowering Human-Centered Innovation' (Nov 20, 2025), organized by the Information Systems Study Program, Faculty of Engineering, Surabaya State University.",
+    "image_url": "/certificates/unesa-international-webinar-2025.jpg"
+  }
+]

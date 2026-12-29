@@ -3,9 +3,13 @@ import projectsData from "../data/projects.json";
 export interface SampleProject {
   id: string;
   title: string;
+  title_en?: string;
   category: string;
+  category_en?: string;
   short_description: string;
+  short_description_en?: string;
   full_description: string;
+  full_description_en?: string;
   tech_stack: string[];
   github_url: string | null;
   live_demo_url: string | null;

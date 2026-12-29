@@ -1,0 +1,26 @@
+[
+  {
+    "id": "award-beasiswa-pwnu-jatim",
+    "title": "Penerima Beasiswa PWNU Jatim",
+    "title_en": "PWNU East Java Scholarship Recipient",
+    "issuer": "PWNU Jawa Timur",
+    "issuer_en": "PWNU East Java",
+    "year": "2024 – Sekarang",
+    "year_en": "2024 – Present",
+    "description": "Penerima program beasiswa pendidikan PWNU Jawa Timur periode 2024 hingga sekarang.",
+    "description_en": "Recipient of the PWNU East Java education scholarship program from 2024 to present.",
+    "image_url": "/awards/beasiswa-pwnu-jatim.jpg"
+  },
+  {
+    "id": "award-beasiswa-sahabat-sampang",
+    "title": "Penerima Beasiswa Sahabat Sampang",
+    "title_en": "Sahabat Sampang Scholarship Recipient",
+    "issuer": "Program Beasiswa Sahabat Sampang",
+    "issuer_en": "Sahabat Sampang Scholarship Program",
+    "year": "2026 – Sekarang",
+    "year_en": "2026 – Present",
+    "description": "Penerima program beasiswa Sahabat Sampang periode 2026 hingga sekarang.",
+    "description_en": "Recipient of the Sahabat Sampang scholarship program from 2026 to present.",
+    "image_url": "/awards/beasiswa-sahabat-sampang.jpg"
+  }
+]

@@ -1,28 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #161311;
-  --bg-surface: #211c19;
-  --bg-subtle: #2d2622;
-  --bg-footer: #1b1714;
-  --ink-primary: #f4efea;
-  --ink-secondary: #d6cfc7;
-  --ink-muted: #a69b92;
-  --accent: #d4a24c;
-  --accent-hover: #e2b86b;
-  --accent-soft: rgba(212, 162, 76, 0.16);
-  --accent-foreground: #1b1306;
-  --periwinkle: #c9b89d;
-  --periwinkle-soft: rgba(201, 184, 157, 0.14);
-  --border-hairline: #38302b;
-  --border-strong: #4f443d;
-  --signal-success: #4ade80;
-  --signal-success-soft: rgba(74, 222, 128, 0.14);
-  --signal-warn: #eab308;
-  --signal-warn-soft: rgba(234, 179, 8, 0.16);
-  --signal-error: #f87171;
-  --signal-error-soft: rgba(248, 113, 113, 0.15);
+  --bg-canvas: #090a0d;
+  --bg-surface: #111318;
+  --bg-subtle: #1b1e26;
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --nav-bg: rgba(9, 11, 16, 0.88);
+  --ink-primary: #ffffff;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+  --accent-soft: rgba(37, 99, 235, 0.16);
+  --accent-foreground: #ffffff;
+  --periwinkle: #60a5fa;
+  --periwinkle-soft: rgba(96, 165, 250, 0.15);
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --signal-success: #10b981;
+  --signal-success-soft: rgba(16, 185, 129, 0.15);
+  --signal-error: #ef4444;
+  --signal-error-soft: rgba(239, 68, 68, 0.15);
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --grid-line: rgba(0, 0, 0, 0.06);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --ink-primary: #090a0d;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent-foreground: #ffffff;
+  --periwinkle: #2563eb;
+  --periwinkle-soft: rgba(37, 99, 235, 0.1);
+  --border-hairline: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.2);
+  --signal-success: #059669;
+  --signal-success-soft: rgba(5, 150, 105, 0.12);
+  --signal-error: #dc2626;
+  --signal-error-soft: rgba(220, 38, 38, 0.12);
+  color-scheme: light;
 }
 
 @theme {
@@ -30,23 +53,11 @@
   --color-foreground: var(--ink-primary);
   --font-sans: var(--font-jakarta-sans);
   --font-mono: var(--font-jetbrains-mono);
-
-  --color-primary: var(--accent);
-  --color-primary-foreground: var(--accent-foreground);
-  --color-primary-soft: var(--accent-soft);
-  --color-secondary: var(--periwinkle);
-  --color-secondary-soft: var(--periwinkle-soft);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent-soft: var(--accent-soft);
-  --color-card-bg: var(--bg-surface);
-  --color-card-border: var(--border-hairline);
-  --color-surface: var(--bg-surface);
-  --color-muted-surface: var(--bg-subtle);
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-anchor: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -57,10 +68,15 @@ html {
 
 body {
   background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
   color: var(--ink-primary);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   line-height: 1.6;
-  @apply antialiased min-h-screen flex flex-col;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  @apply antialiased min-h-screen flex flex-col overflow-x-clip;
 }
 
 h1,
@@ -77,40 +93,74 @@ li {
 }
 
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-hover);
   outline-offset: 3px;
+}
+
+/* Tactile hover & touch movement on all interactive buttons, links, cards, and images */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled),
+  [role="button"],
+  a[class*="rounded-"],
+  a[class*="inline-flex"],
+  a[class*="flex"] {
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  button:not(:disabled):hover,
+  [role="button"]:hover,
+  a[class*="rounded-"]:hover,
+  a[class*="inline-flex"]:hover,
+  a[class*="flex"]:hover {
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:active,
+  a[class*="rounded-"]:active,
+  a[class*="inline-flex"]:active,
+  a[class*="flex"]:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  main article:not([data-no-lift="true"]) {
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  main article:not([data-no-lift="true"]):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+  }
+
+  main article:not([data-no-lift="true"]):active {
+    transform: translateY(-1px) scale(0.99);
+  }
+
+  main article:not([data-no-lift="true"]) img,
+  main article:not([data-no-lift="true"]) [style*="background-image"],
+  section#kontak img {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  main article:not([data-no-lift="true"]):hover img,
+  main article:not([data-no-lift="true"]):hover [style*="background-image"],
+  section#kontak img:hover,
+  section#kontak img:active {
+    transform: scale(1.04);
+  }
 }
 
 .site-container {
   width: min(100% - clamp(2rem, 5vw, 6rem), 1200px);
   margin-inline: auto;
-}
-
-.page-ambient-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 68vw 58vh at 16% 14%, rgba(212, 162, 76, 0.13) 0%, transparent 70%),
-    radial-gradient(ellipse 62vw 56vh at 84% 20%, rgba(226, 184, 107, 0.1) 0%, transparent 70%),
-    radial-gradient(ellipse 78vw 62vh at 50% 52%, rgba(201, 184, 157, 0.07) 0%, transparent 72%),
-    radial-gradient(ellipse 66vw 56vh at 18% 86%, rgba(201, 184, 157, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 66vw 56vh at 84% 84%, rgba(212, 162, 76, 0.11) 0%, transparent 70%),
-    linear-gradient(160deg, rgba(212, 162, 76, 0.05) 0%, rgba(201, 184, 157, 0.03) 50%, rgba(212, 162, 76, 0.05) 100%);
-  background-image:
-    radial-gradient(ellipse 68vw 58vh at 16% 14%, color-mix(in oklab, var(--accent) 13%, transparent) 0%, transparent 70%),
-    radial-gradient(ellipse 62vw 56vh at 84% 20%, color-mix(in oklab, var(--accent-hover) 10%, transparent) 0%, transparent 70%),
-    radial-gradient(ellipse 78vw 62vh at 50% 52%, color-mix(in oklab, var(--periwinkle) 7%, transparent) 0%, transparent 72%),
-    radial-gradient(ellipse 66vw 56vh at 18% 86%, color-mix(in oklab, var(--periwinkle) 8%, transparent) 0%, transparent 70%),
-    radial-gradient(ellipse 66vw 56vh at 84% 84%, color-mix(in oklab, var(--accent) 11%, transparent) 0%, transparent 70%),
-    linear-gradient(160deg, color-mix(in oklab, var(--accent) 5%, transparent) 0%, color-mix(in oklab, var(--periwinkle) 3%, transparent) 50%, color-mix(in oklab, var(--accent) 5%, transparent) 100%);
-}
-
-@media (forced-colors: active) {
-  .page-ambient-bg {
-    display: none;
-  }
 }
 
 @keyframes heroReveal {
@@ -130,45 +180,10 @@ li {
   }
 }
 
-@keyframes profileFloat {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -10px;
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-.profile-float {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: profileFloat 5s ease-in-out infinite;
-  }
-}
-
-.profile-interactive {
-  will-change: transform;
-  @media (prefers-reduced-motion: no-preference) {
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
-.profile-blend-mask {
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, black 6%, black 86%, transparent 100%),
-    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, black 6%, black 86%, transparent 100%),
-    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-  mask-composite: intersect;
-}
-
-.field-input:user-invalid {
-  border-color: var(--signal-error);
-  background-color: var(--signal-error-soft);
-}
-
-.field-input:user-invalid:focus-visible {
-  outline-color: var(--signal-error);
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

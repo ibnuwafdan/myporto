@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { LanguageProvider } from "@/components/providers/LanguageProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import "./globals.css";
 
 const jakartaSans = Plus_Jakarta_Sans({
@@ -85,12 +87,15 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className={`${jakartaSans.variable} ${jetbrainsMono.variable} relative`}>
-        <div aria-hidden="true" className="page-ambient-bg" />
-        <Navbar />
-        <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 flex flex-col focus:outline-none">
-          {children}
-        </main>
-        <Footer />
+        <ThemeProvider>
+          <LanguageProvider>
+            <Navbar />
+            <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 flex flex-col focus:outline-none">
+              {children}
+            </main>
+            <Footer />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
