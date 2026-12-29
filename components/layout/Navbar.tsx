@@ -81,16 +81,8 @@ export default function Navbar() {
       {/* Desktop Centered Floating Pill */}
       <nav
         aria-label="Utama"
-        className="pointer-events-auto hidden md:flex items-center justify-between gap-7 rounded-full px-6 py-2.5 border border-[var(--border-hairline)] bg-[var(--nav-bg)] shadow-[0_12px_32px_rgba(0,0,0,0.28)] backdrop-blur-md transition-colors duration-300"
+        className="pointer-events-auto hidden md:flex items-center justify-center gap-7 rounded-full px-6 py-2.5 border border-[var(--border-hairline)] bg-[var(--nav-bg)] shadow-[0_12px_32px_rgba(0,0,0,0.28)] backdrop-blur-md transition-colors duration-300"
       >
-        <Link
-          href="/#beranda"
-          onClick={() => setActiveSection("beranda")}
-          className="text-sm font-black tracking-tight text-[var(--ink-primary)] whitespace-nowrap transition-colors"
-        >
-          PORTFOLIO.
-        </Link>
-
         <div className="flex items-center gap-6">
           {navItems.map((item) => {
             const isActive = checkIsActive(item.id);
@@ -164,18 +156,7 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Compact Pill */}
-      <div className="pointer-events-auto md:hidden w-full max-w-md flex items-center justify-between gap-2 rounded-full px-4 py-2 border border-[var(--border-hairline)] bg-[var(--nav-bg)] text-[var(--ink-primary)] shadow-lg backdrop-blur-md transition-colors duration-300">
-        <Link
-          href="/#beranda"
-          className="text-sm font-black tracking-tight"
-          onClick={() => {
-            setActiveSection("beranda");
-            setIsOpen(false);
-          }}
-        >
-          PORTFOLIO.
-        </Link>
-
+      <div className="pointer-events-auto md:hidden w-fit flex items-center justify-center gap-2 rounded-full px-3 py-2 border border-[var(--border-hairline)] bg-[var(--nav-bg)] text-[var(--ink-primary)] shadow-lg backdrop-blur-md transition-colors duration-300">
         <div className="flex items-center gap-1.5">
           <div
             role="group"
